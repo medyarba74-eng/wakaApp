@@ -84,20 +84,6 @@ table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px;bord
 <tr><td>أحمد 🛵</td><td>تفرغ زينة → الرياض</td><td>1,200</td><td><b style="color:#16a34a;">120</b></td></tr>
 <tr><td>محمد 🚗</td><td>لكصر → السبخة</td><td>1,500</td><td><b style="color:#16a34a;">150</b></td></tr>
 <tr><td>علي 🚛</td><td>نواكشوط → روصو</td><td>25,000</td><td><b style="color:#16a34a;">2,500</b></td></tr>
-<tr><td>أحمد 🛵</td><td>تفرغ زينة → لكصر</td><td>800</td><td><b style="color:#16a34a;">80</b></td></tr>
-</table></div>
-<div class="card"><h3 style="margin:0;color:#14532d;">🚗 السائقون</h3><p>🛵 أحمد - متاح - 5 كورسات - ⭐ 4.9<br>🚗 محمد - متاح - 3 كورسات - ⭐ 4.8<br>🚛 علي - في رحلة - 2 كورسات - ⭐ 5.0<br>🛵 يوسف - غير متاح - 0 كورس - ⭐ 4.7</p><a class="btn2" href="https://wa.me/22234500231?text=مرحبا، أريد إضافة سائق جديد">+ إضافة سائق جديد</a></div>
-<div class="card" style="text-align:center;"><h3 style="margin:0;">💰 تحويل أرباح السائقين</h3><p style="color:#555;font-size:14px;">مجموع لازم ترسلو اليوم للسائقين: <b>11,250 أوقية</b></p><a class="btn" href="#">تحويل عبر Bankily</a></div>
-</div>
-
-<div class="nav"><a href="#"><span>🏠</span>الرئيسية</a><a href="#"><span>🧮</span>الأسعار</a><a href="https://wa.me/22234500231"><span>💬</span>واتساب</a><a href="#"><span>👤</span>حسابي</a></div>
-<script>
-function show(type){['customer','driver','admin'].forEach(id=>document.getElementById(id).style.display=id==type?'block':'none');document.getElementById('tabC').classList.toggle('active',type=='customer');document.getElementById('tabD').classList.toggle('active',type=='driver');document.getElementById('tabA').classList.toggle('active',type=='admin');}
-let vehicle='moto';
-function selectV(el,v){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');vehicle=v;updatePrice();}
-function basePrice(){let f=+document.getElementById('from').value;let t=+document.getElementById('to').value;if(f==t)return 500;if(Math.abs(f-t)==1)return 800;if(Math.abs(f-t)==2)return 1200;return 1500;}
-function updatePrice(){let b=basePrice();let p=b;let time='~ 12 دقيقة';if(vehicle=='car'){p=Math.round(b*1.6);time='~ 18 دقيقة';}if(vehicle=='truck'){p=b*10;time='~ 30 دقيقة';}document.getElementById('price').innerText=p+' أوقية';document.getElementById('time').innerText='يوصل في '+time;let from=document.getElementById('from').options[document.getElementById('from').selectedIndex].text;let to=document.getElementById('to').options[document.getElementById('to').selectedIndex].text;let vname=vehicle=='moto'?'موتو':vehicle=='car'?'سيارة':'شاحنة';document.getElementById('orderBtn').href='https://wa.me/22234500231?text='+encodeURIComponent('مرحبا خدمة، أريد '+vname+' من '+from+' إلى '+to+' - السعر '+p+' أوقية');}
-document.getElementById('from').onchange=updatePrice;document.getElementById('to').onchange=updatePrice;updatePrice();
-</script>
+<tr><td>أحمد 🛵</td><td>تفرغ زينة → لكصر</td><td>800</td><td><b
 </body>
 </html>
