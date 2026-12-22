@@ -1,113 +1,45 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khadma - نواكشوط</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7E6;color:#111}
-header{background:#111;color:#fff;padding:16px;text-align:center}
-header b{color:#FFC400;font-size:24px}.badge{background:#FFC400;color:#111;padding:4px 10px;border-radius:20px;font-size:12px}
-.wrap{max-width:480px;margin:auto;padding:12px}
-.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #0001}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-button{width:100%;padding:13px;border:0;border-radius:12px;background:#FFC400;font-weight:800;font-size:16px;cursor:pointer}
-button.dark{background:#111;color:#FFC400}
-.tabs{display:flex;gap:8px}.tabs button{background:#eee}.tabs button.on{background:#111;color:#FFC400}
-.order{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
-small{color:#666}.ok{color:green;font-weight:700}
-</style>
+<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7E6}header{background:#111;color:#fff;padding:16px;text-align:center}header b{color:#FFC400;font-size:24px}.wrap{max-width:480px;margin:auto;padding:12px}.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #0001}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:13px;border:0;border-radius:12px;background:#FFC400;font-weight:800;font-size:16px}button.dark{background:#111;color:#FFC400}button.green{background:#00C853;color:#fff}.order{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}.ok{color:green;font-weight:700}</style>
 </head>
 <body>
-<header><b>KHADMA</b> <span class="badge">نواكشوط ⚡</span><div style="font-size:13px">توصيل + نقل - سعر ثابت قبل الطلب</div></header>
+<header><b>KHADMA</b><div style="font-size:13px">توصيل + نقل - نواكشوط ⚡</div></header>
 <div class="wrap">
-<div class="tabs">
-<button id="t1" class="on" onclick="show('client')">🧑 زبون</button>
-<button id="t2" onclick="show('driver')">🛵 سائق</button>
-<button id="t3" onclick="show('admin')">👑 مدير</button>
-</div>
+<div id="login" class="card" style="display:none"><h3 id="loginTitle">دخول</h3><input id="pass" type="password" placeholder="كلمة السر / كود السائق"><input id="phoneLogin" placeholder="رقم واتساب (للسائق برك)"><button onclick="checkPass()">دخول</button><p id="loginErr" style="color:red"></p><p id="toRegister" style="text-align:center"><a href="#" onclick="showReg()">سائق جديد؟ سجل هنا</a></p></div>
 
-<div id="client" class="card">
-<h3>📦 اطلب درك</h3>
-<input id="name" placeholder="اسمك">
-<input id="phone" placeholder="رقم واتساب">
-<select id="type"><option value="توصيل">📦 توصيل</option><option value="تاكسي">🚕 تاكسي</option></select>
-<input id="from" placeholder="من وين؟ - مثلا تفرغ زينة">
-<input id="to" placeholder="لوين؟ - مثلا المطار">
-<input id="price" placeholder="السعر المقترح MRU - مثلا 150" type="number">
-<button onclick="sendOrder()">اطلب الآن ⚡</button>
-<p id="msg" class="ok"></p>
-<h4>💬 محادثة</h4>
-<div id="chatBox" style="background:#FFF7E6;padding:10px;border-radius:10px;min-height:60px"></div>
-<input id="chatMsg" placeholder="اكتب رسالتك...">
-<button class="dark" onclick="sendChat()">إرسال</button>
-</div>
+<div id="register" class="card" style="display:none"><h3>🛵 تسجيل سائق جديد</h3><input id="dName" placeholder="اسم السائق"><input id="dPhone" placeholder="رقم واتساب"><select id="dVehicle"><option>موتو 🛵</option><option>سيارة 🚕</option></select><select id="dZone"><option>تفرغ زينة</option><option>تيارت</option><option>عرفات</option><option>المطار</option></select><input id="dCode" placeholder="اختار كود خاص بيك - مثلا medy123"><button class="green" onclick="registerDriver()">سجلني ✅</button><p id="regMsg" class="ok"></p></div>
 
-<div id="driver" class="card" style="display:none">
-<h3>🛵 طلبات السائقين - مباشرة</h3>
-<p><small>أي طلب جديد يطلع هنا مباشرة بلا تحديث</small></p>
-<div id="orders"></div>
-</div>
+<div id="client" class="card" style="display:none"><h3>📦 اطلب درك</h3><input id="name" placeholder="اسمك"><input id="phone" placeholder="رقم واتساب"><select id="type"><option value="توصيل">📦 توصيل</option><option value="تاكسي">🚕 تاكسي</option></select><input id="from" placeholder="من وين؟"><input id="to" placeholder="لوين؟"><input id="price" type="number" placeholder="السعر MRU - 150"><button onclick="sendOrder()">اطلب الآن ⚡</button><p id="msg" class="ok"></p><h4>💬 محادثة</h4><div id="chatBox" style="background:#FFF7E6;padding:10px;border-radius:10px;min-height:60px"></div><input id="chatMsg" placeholder="اكتب رسالتك..."><button class="dark" onclick="sendChat()">إرسال</button></div>
 
-<div id="admin" class="card" style="display:none">
-<h3>👑 لوحة المدير</h3>
-<p>عدد الطلبات: <b id="count">0</b></p>
-<div id="adminOrders"></div>
-<button class="dark" onclick="clearOrders()">مسح الطلبات</button>
-</div>
+<div id="driver" class="card" style="display:none"><h3>🛵 مرحبا <span id="driverName"></span></h3><p id="driverInfo"></p><div id="orders"></div></div>
 
-<div class="card" style="text-align:center"><small>تواصل واتساب • دفع كاش • Bankily قريبا</small></div>
+<div id="admin" class="card" style="display:none"><h3>👑 لوحة المدير</h3><p>عدد الطلبات: <b id="count">0</b></p><h4>السائقين المسجلين:</h4><div id="driversList"></div><h4>الطلبات:</h4><div id="adminOrders"></div><button class="dark" onclick="clearOrders()">مسح الطلبات</button></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBfGDnoNWqsVXndVl5AK-rGKBrv1-24FsI",
-  authDomain: "khadma-app-ebde2.firebaseapp.com",
-  databaseURL: "https://khadma-app-ebde2-default-rtdb.firebaseio.com",
-  projectId: "khadma-app-ebde2",
-  storageBucket: "khadma-app-ebde2.firebasestorage.app",
-  messagingSenderId: "993444222863",
-  appId: "1:993444222863:web:0bd8e9a26a62bffb2d5dfa",
-  measurementId: "G-QCRJ996LW6"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-function show(t){
-  ['client','driver','admin'].forEach(x=>{
-    document.getElementById(x).style.display = x===t?'block':'none';
-    document.getElementById('t'+({client:1,driver:2,admin:3}[x])).className = x===t?'on':'';
-  });
+const firebaseConfig={apiKey:"AIzaSyBfGDnoNWqsVXndVl5AK-rGKBrv1-24FsI",authDomain:"khadma-app-ebde2.firebaseapp.com",databaseURL:"https://khadma-app-ebde2-default-rtdb.firebaseio.com",projectId:"khadma-app-ebde2",storageBucket:"khadma-app-ebde2.firebasestorage.app",messagingSenderId:"993444222863",appId:"1:993444222863:web:0bd8e9a26a62bffb2d5dfa",measurementId:"G-QCRJ996LW6"};
+firebase.initializeApp(firebaseConfig);const db=firebase.database();
+const params=new URLSearchParams(location.search);let view=params.get('view')||'client';
+let drivers={};
+db.ref('drivers').on('value',s=>{drivers=s.val()||{};document.getElementById('driversList').innerHTML=Object.values(drivers).map(d=>`<div class="order">🛵 <b>${d.name}</b> - 📞 ${d.phone}<br>${d.vehicle} - ${d.zone} - كود: ${d.code}</div>`).join('')||'لا يوجد سائقين';});
+if(view==='client'){document.getElementById('client').style.display='block';}
+else{document.getElementById('login').style.display='block';document.getElementById('loginTitle').innerText=view==='admin'?'👑 دخول المدير':'🛵 دخول السائق';if(view==='client')document.getElementById('toRegister').style.display='none';}
+function showReg(){document.getElementById('login').style.display='none';document.getElementById('register').style.display='block';}
+function registerDriver(){const d={name:dName.value,phone:dPhone.value,vehicle:dVehicle.value,zone:dZone.value,code:dCode.value,time:new Date().toLocaleString('ar')};if(!d.name||!d.phone||!d.code)return alert('عمر كامل الخانات');db.ref('drivers').push(d);document.getElementById('regMsg').innerText='✅ تم تسجيلك! درك ادخل بكودك: '+d.code;}
+function checkPass(){
+ if(view==='admin'){if(pass.value==='khadma2026'){login.style.display='none';admin.style.display='block';}else loginErr.innerText='كلمة السر غالطة';return;}
+ // سائق
+ const found=Object.values(drivers).find(d=>d.code===pass.value && d.phone===phoneLogin.value);
+ if(found){login.style.display='none';driver.style.display='block';driverName.innerText=found.name;driverInfo.innerText=found.vehicle+' - '+found.zone+' - '+found.phone;}
+ else loginErr.innerText='الكود ولا الرقم غالط - سجل أولا';
 }
-function sendOrder(){
-  const o={name:name.value,phone:phone.value,type:type.value,from:from.value,to:to.value,price:price.value,time:new Date().toLocaleString('ar'),status:'جديد'};
-  if(!o.name||!o.from||!o.to) return alert('عمر الاسم ومن وين ولوين');
-  db.ref('orders').push(o);
-  document.getElementById('msg').innerText='✅ تم إرسال طلبك! السائقين شافوه درك';
-  from.value=''; to.value='';
-}
-function sendChat(){
-  if(!chatMsg.value) return;
-  db.ref('chats').push({msg:chatMsg.value,time:new Date().toLocaleTimeString()});
-  chatMsg.value='';
-}
-// استقبال مباشر
-db.ref('orders').on('value',snap=>{
-  const data=snap.val()||{};
-  const list=Object.values(data).reverse();
-  document.getElementById('count').innerText=list.length;
-  const html=list.map(o=>`<div class="order"><b>${o.type} - ${o.from} ➜ ${o.to}</b><br>👤 ${o.name} - 📞 ${o.phone}<br>💰 ${o.price} MRU - 🕐 ${o.time}<br><small>${o.status}</small></div>`).join('')||'لا يوجد طلبات بعد';
-  document.getElementById('orders').innerHTML=html;
-  document.getElementById('adminOrders').innerHTML=html;
-});
-db.ref('chats').on('value',snap=>{
-  const data=snap.val()||{};
-  document.getElementById('chatBox').innerHTML=Object.values(data).slice(-10).map(c=>`<div>💬 ${c.msg} <small>${c.time}</small></div>`).join('');
-});
-function clearOrders(){ if(confirm('تمسح كامل الطلبات؟')) db.ref('orders').remove(); }
-console.log('Khadma Firebase Connected ✅');
-</script>
-</body>
-</html>
+function sendOrder(){const o={name:name.value,phone:phone.value,type:type.value,from:from.value,to:to.value,price:price.value,time:new Date().toLocaleString('ar'),status:'جديد'};if(!o.name||!o.from||!o.to)return alert('عمر الاسم ومن وين ولوين');db.ref('orders').push(o);document.getElementById('msg').innerText='✅ تم إرسال طلبك!';from.value='';to.value='';}
+function sendChat(){if(!chatMsg.value)return;db.ref('chats').push({msg:chatMsg.value,time:new Date().toLocaleTimeString()});chatMsg.value='';}
+db.ref('orders').on('value',snap=>{const d=snap.val()||{};const list=Object.values(d).reverse();document.getElementById('count').innerText=list.length;const h=list.map(o=>`<div class="order"><b>${o.type} - ${o.from} ➜ ${o.to}</b><br>👤 ${o.name} - 📞 ${o.phone}<br>💰 ${o.price} MRU - ${o.time}<br><button class="green" onclick="alert('تم قبول الطلب - اتصل بالزبون: ${o.phone}')">قبول الطلب ✅</button></div>`).join('')||'لا يوجد طلبات';document.getElementById('orders').innerHTML=h;document.getElementById('adminOrders').innerHTML=h;});
+db.ref('chats').on('value',snap=>{const d=snap.val()||{};document.getElementById('chatBox').innerHTML=Object.values(d).slice(-10).map(c=>`<div>💬 ${c.msg} <small>${c.time}</small></div>`).join('');});
+function clearOrders(){if(confirm('تمسح كامل الطلبات؟'))db.ref('orders').remove();}
+</script></body></html>
