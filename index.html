@@ -1,64 +1,39 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خدمة - توصيل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمة - Khadma</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px}
-.card{background:#fff;border-radius:15px;padding:15px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-h1{text-align:center;color:#0f766e}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#25D366;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:bold}
-.admin-btn{display:block;text-align:center;margin-top:10px;color:#0f766e}
-.small{color:#666;font-size:14px;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;padding-bottom:90px}
+.top{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:#f5b800}.logo small{display:block;font-size:10px;color:#777}
+.hero{padding:16px}.hero h1{font-size:22px;margin-bottom:12px}
+.search{background:#fff;border-radius:14px;padding:12px;display:flex;gap:8px;box-shadow:0 2px 10px #0001}
+.search input{border:0;outline:0;width:100%;font-size:15px}
+.cards{display:flex;gap:12px;padding:0 16px}
+.card{flex:1;background:#fff;border-radius:16px;padding:18px 10px;text-align:center;box-shadow:0 2px 10px #0001}
+.card b{display:block;margin-top:8px}.card .em{font-size:30px}
+.card.active{border:2px solid #f5b800;background:#fff8d6}
+.map{margin:16px;background:#e8f0e8;border-radius:18px;height:190px;position:relative;overflow:hidden}
+.loc{position:absolute;top:12px;left:12px;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 2px 8px #0002}
+.carbox{margin:0 16px;background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.carbox img{width:90px;height:60px;object-fit:cover;border-radius:12px}
+.carbox .t{flex:1}.carbox .t p{color:#777;font-size:13px}
+.btn{margin:14px 16px;background:#f5b800;border:0;width:calc(100% - 32px);padding:16px;border-radius:14px;font-size:17px;font-weight:900}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:12px;color:#777}.bottom div.active{color:#000;font-weight:900}
+.badge{background:#e8f5e9;color:#1a7a2e;padding:8px 12px;border-radius:12px;font-size:13px}
 </style>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "9298edec-071a-42db-aac5-7e98717d2da4",
-    });
-  });
-</script></head>
+</head>
 <body>
-<h1>🛵 خدمة</h1>
-<p class="small">توصيل سريع في نواكشوط</p>
-
-<div class="card">
-<h3>اطلب الآن</h3>
-<input id="name" placeholder="اسمك">
-<input id="phone" placeholder="رقم هاتفك - مثال 34XXXXXXXX">
-<select id="from"><option>تفرغ زينة</option><option>الرياض</option><option>عرفات</option><option>دار النعيم</option><option>تيارت</option><option>توجونين</option><option>لكصر</option><option>السبخة</option><option>الميناء</option></select>
-<select id="to"><option>الرياض</option><option>تفرغ زينة</option><option>عرفات</option><option>دار النعيم</option><option>تيارت</option><option>توجونين</option><option>لكصر</option><option>السبخة</option><option>الميناء</option></select>
-<input id="desc" placeholder="واش نوصلو لك؟">
-<p><b>السعر: 1200 أوقية</b></p>
-<button onclick="order()">اطلب عبر واتساب</button>
-<a class="admin-btn" href="#" onclick="showAdmin()">دخول المدير</a>
+<div class="top"><div class="logo">خدمة <span>Khadma</span><small>NOUAKCHOTT • MAURITANIE</small></div><div>🔔 🟡</div></div>
+<div class="hero"><h1>أهلاً بك في نواكشوط</h1><div class="search">🔍 <input placeholder="إلى أين تريد الذهاب؟"></div></div>
+<div class="cards">
+<div class="card active" onclick="select(this)"><div class="em">📦</div><b>توصيل</b></div>
+<div class="card" onclick="select(this)"><div class="em">🚗</div><b>نقل</b></div>
 </div>
-
-<div class="card" id="admin" style="display:none">
-<h3>لوحة المدير</h3>
-<p>أرباح اليوم: <b>0 أوقية</b></p>
-<p>عدد الطلبات: <b>0</b></p>
-<p>عدد الزبائن: <b>0</b></p>
-<p>Bankily: <b>34500231</b></p>
-<p class="small">لا توجد طلبات بعد. الطلبات الحقيقية ستظهر هنا.</p>
-</div>
-
-<script>
-function order(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('phone').value;
-let f=document.getElementById('from').value;
-let t=document.getElementById('to').value;
-let d=document.getElementById('desc').value;
-let msg="طلب جديد:%0Aالاسم: "+n+"%0Aالهاتف: "+p+"%0Aمن: "+f+"%0Aإلى: "+t+"%0Aالطلب: "+d+"%0Aالسعر: 1200";
-window.open("https://wa.me/22234500231?text="+msg,"_blank");
-}
-function showAdmin(){document.getElementById('admin').style.display='block';}
-</script>
-</body>
-</html>
+<div class="map"><div style="position:absolute;top:30px;left:60px;font-size:30px">📍</div><div style="position:absolute;top:90px;left:150px;font-size:30px">📍</div><div class="loc">📍 <b>نواكشوط</b> - Mauritanie</div></div>
+<div class="carbox"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400"><div class="t"><b>سيارة قريبة منك</b><p>⭐ 
