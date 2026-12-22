@@ -1,147 +1,113 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمة - Khadma</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khadma - نواكشوط</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f5f5;padding-bottom:90px}
-.top{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px;cursor:pointer;user-select:none}.logo span{color:#f5b800}.logo small{display:block;font-size:10px;color:#777}
-.hero{padding:16px}.hero h1{font-size:22px;margin-bottom:12px}
-.search{background:#fff;border-radius:14px;padding:12px;display:flex;gap:8px;box-shadow:0 2px 10px #0001}
-.search input{border:0;outline:0;width:100%;font-size:15px}
-.cards{display:flex;gap:12px;padding:0 16px}
-.card{flex:1;background:#fff;border-radius:16px;padding:18px 10px;text-align:center;box-shadow:0 2px 10px #0001}
-.card b{display:block;margin-top:8px}.card .em{font-size:30px}
-.card.active{border:2px solid #f5b800;background:#fff8d6}
-.map{margin:16px;background:#e8f0e8;border-radius:18px;height:190px;position:relative;overflow:hidden}
-.loc{position:absolute;top:12px;left:12px;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 2px 8px #0002}
-.carbox{margin:0 16px;background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
-.carbox img{width:90px;height:60px;object-fit:cover;border-radius:12px}
-.carbox .t{flex:1}.carbox .t p{color:#777;font-size:13px}
-.btn{margin:14px 16px;background:#f5b800;border:0;width:calc(100% - 32px);padding:16px;border-radius:14px;font-size:17px;font-weight:900;cursor:pointer}
-.btn2{margin:0 16px;background:#25D366;color:#fff;border:0;width:calc(100% - 32px);padding:14px;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
-.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
-.bottom div{text-align:center;font-size:12px;color:#777;cursor:pointer}.bottom div.active{color:#000;font-weight:900}
-.badge{background:#e8f5e9;color:#1a7a2e;padding:8px 12px;border-radius:12px;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:99;align-items:center;justify-content:center}
-.modal .box{background:#fff;width:92%;max-width:380px;border-radius:18px;padding:20px;max-height:85vh;overflow:auto}
-.modal input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.modal button{width:100%;padding:13px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:900;cursor:pointer}
-.order{background:#f9f9f9;border-radius:12px;padding:12px;margin:10px 0}
-.order b{display:block}.order small{color:#777}
-.order button{width:auto;padding:8px 14px;margin:6px 4px 0 0;font-size:13px}
-.acc{background:#25D366!important}.rej{background:#eee!important;color:#000!important}
-.chatbox{height:220px;overflow:auto;background:#f5f5f5;border-radius:12px;padding:10px;margin:10px 0}
-.msg{background:#fff;padding:8px 10px;border-radius:12px;margin:6px 0;font-size:14px}
-.msg.me{background:#dcf8c6;text-align:left}
-.msg small{display:block;color:#888;font-size:11px}
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7E6;color:#111}
+header{background:#111;color:#fff;padding:16px;text-align:center}
+header b{color:#FFC400;font-size:24px}.badge{background:#FFC400;color:#111;padding:4px 10px;border-radius:20px;font-size:12px}
+.wrap{max-width:480px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #0001}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#FFC400;font-weight:800;font-size:16px;cursor:pointer}
+button.dark{background:#111;color:#FFC400}
+.tabs{display:flex;gap:8px}.tabs button{background:#eee}.tabs button.on{background:#111;color:#FFC400}
+.order{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
+small{color:#666}.ok{color:green;font-weight:700}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo" id="logo">خدمة <span>Khadma</span><small>NOUAKCHOTT • MAURITANIE</small></div><div>🔔 🟡</div></div>
-<div class="hero"><h1>أهلاً بك في نواكشوط</h1><div class="search">🔍 <input placeholder="إلى أين تريد الذهاب؟"></div></div>
-<div class="cards">
-<div class="card active" onclick="select(this)"><div class="em">📦</div><b>توصيل</b></div>
-<div class="card" onclick="select(this)"><div class="em">🚗</div><b>نقل</b></div>
+<header><b>KHADMA</b> <span class="badge">نواكشوط ⚡</span><div style="font-size:13px">توصيل + نقل - سعر ثابت قبل الطلب</div></header>
+<div class="wrap">
+<div class="tabs">
+<button id="t1" class="on" onclick="show('client')">🧑 زبون</button>
+<button id="t2" onclick="show('driver')">🛵 سائق</button>
+<button id="t3" onclick="show('admin')">👑 مدير</button>
 </div>
-<div class="map" style="padding:0;overflow:hidden">
-<iframe id="mapFrame" src="https://www.google.com/maps?q=Nouakchott,Mauritania&output=embed" width="100%" height="190" style="border:0" loading="lazy"></iframe>
-<div class="loc">📍 <b>نواكشوط</b> - Mauritanie</div>
-</div>
-<div class="carbox"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400"><div class="t"><b>سيارة قريبة منك</b><p>⭐ 4.9 • 2 دقيقة</p></div><div class="badge">✅ تم التوصيل بنجاح</div></div>
-<button class="btn" style="background:#111;color:#fff" onclick="locateMe()">📍 حدد موقعي تلقائياً</button>
-<button class="btn" onclick="alert('تم استلام طلبك! سيصلك سائق قريباً 🚕')">اطلب الآن</button>
-<button class="btn" style="background:#fff;border:2px solid #111" onclick="openChat('زبون')">💬 محادثة مع السائق</button>
-<button class="btn2" onclick="window.open('https://wa.me/22234500231?text=السلام عليكم، أريد طلب خدمة','_blank')">اطلب عبر واتساب 💬</button>
-<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div onclick="openWorker()">🚗<br>سائق</div><div onclick="openChat('زبون')">💬<br>محادثة</div></div>
 
-<!-- المحادثة -->
-<div class="modal" id="chatModal"><div class="box">
-<h3>💬 محادثة داخل التطبيق</h3>
-<p style="font-size:12px;color:#777" id="chatWho">أنت: زبون</p>
-<div class="chatbox" id="chatBox"></div>
-<input id="chatInput" placeholder="اكتب رسالتك...">
-<button onclick="sendMsg()">إرسال ➤</button>
-<button onclick="closeChat()" style="background:#eee;color:#000;margin-top:8px">إغلاق</button>
-</div></div>
+<div id="client" class="card">
+<h3>📦 اطلب درك</h3>
+<input id="name" placeholder="اسمك">
+<input id="phone" placeholder="رقم واتساب">
+<select id="type"><option value="توصيل">📦 توصيل</option><option value="تاكسي">🚕 تاكسي</option></select>
+<input id="from" placeholder="من وين؟ - مثلا تفرغ زينة">
+<input id="to" placeholder="لوين؟ - مثلا المطار">
+<input id="price" placeholder="السعر المقترح MRU - مثلا 150" type="number">
+<button onclick="sendOrder()">اطلب الآن ⚡</button>
+<p id="msg" class="ok"></p>
+<h4>💬 محادثة</h4>
+<div id="chatBox" style="background:#FFF7E6;padding:10px;border-radius:10px;min-height:60px"></div>
+<input id="chatMsg" placeholder="اكتب رسالتك...">
+<button class="dark" onclick="sendChat()">إرسال</button>
+</div>
 
-<div class="modal" id="adminModal"><div class="box">
-<h3>دخول المدير 🔐</h3>
-<input type="password" id="pass" placeholder="كلمة السر">
-<button onclick="login()">دخول</button>
-<button onclick="closeAdmin()" style="background:#eee;color:#000;margin-top:8px">إغلاق</button>
-<div id="adminPanel" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:10px">
-<p><b>لوحة المدير</b></p><p>📦 الطلبات: 2</p><p>🚗 السائقين: 3</p><p>💰 الأرباح اليوم: 0 أوقية جديدة</p>
+<div id="driver" class="card" style="display:none">
+<h3>🛵 طلبات السائقين - مباشرة</h3>
+<p><small>أي طلب جديد يطلع هنا مباشرة بلا تحديث</small></p>
+<div id="orders"></div>
 </div>
-</div></div>
-<div class="modal" id="workerModal"><div class="box">
-<h3>دخول السائق 🚗</h3>
-<p style="font-size:13px;color:#777">خاص بالعمال فقط</p>
-<input type="password" id="wpass" placeholder="كود السائق">
-<button onclick="wlogin()">دخول</button>
-<button onclick="closeWorker()" style="background:#eee;color:#000;margin-top:8px">إغلاق</button>
-<div id="workerPanel" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:10px">
-<p><b>أهلاً بك يا سائق 👋</b></p>
-<p>💰 أرباح اليوم: <b>0 أوقية جديدة</b></p>
-<div class="order"><b>طلب 1 - توصيل 📦</b><small>من: تفرغ زينة → إلى: عرفات<br>السعر: 80 أوقية جديدة</small><br><button class="acc" onclick="this.innerText='تم القبول ✅'">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button><button class="acc" style="background:#111!important" onclick="openChat('سائق')">💬 رد على الزبون</button></div>
-<div class="order"><b>طلب 2 - نقل 🚗</b><small>من: لكصر → إلى: المطار<br>السعر: 120 أوقية جديدة</small><br><button class="acc" onclick="this.innerText='تم القبول ✅'">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button><button class="acc" style="background:#111!important" onclick="openChat('سائق')">💬 رد على الزبون</button></div>
+
+<div id="admin" class="card" style="display:none">
+<h3>👑 لوحة المدير</h3>
+<p>عدد الطلبات: <b id="count">0</b></p>
+<div id="adminOrders"></div>
+<button class="dark" onclick="clearOrders()">مسح الطلبات</button>
 </div>
-</div></div>
+
+<div class="card" style="text-align:center"><small>تواصل واتساب • دفع كاش • Bankily قريبا</small></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-let who='زبون';
-function locateMe(){
-if(!navigator.geolocation){alert('هاتفك ما يدعم GPS');return}
-navigator.geolocation.getCurrentPosition(function(pos){
-document.getElementById('mapFrame').src='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude+'&z=16&output=embed';
-alert('تم تحديد موقعك ✅');
-},function(){alert('فعل GPS واسمح للموقع ❌')});
+const firebaseConfig = {
+  apiKey: "AIzaSyBfGDnoNWqsVXndVl5AK-rGKBrv1-24FsI",
+  authDomain: "khadma-app-ebde2.firebaseapp.com",
+  databaseURL: "https://khadma-app-ebde2-default-rtdb.firebaseio.com",
+  projectId: "khadma-app-ebde2",
+  storageBucket: "khadma-app-ebde2.firebasestorage.app",
+  messagingSenderId: "993444222863",
+  appId: "1:993444222863:web:0bd8e9a26a62bffb2d5dfa",
+  measurementId: "G-QCRJ996LW6"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+function show(t){
+  ['client','driver','admin'].forEach(x=>{
+    document.getElementById(x).style.display = x===t?'block':'none';
+    document.getElementById('t'+({client:1,driver:2,admin:3}[x])).className = x===t?'on':'';
+  });
 }
-function select(el){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
-let clicks=0,last=0;
-document.getElementById('logo').addEventListener('click',()=>{
-let now=Date.now();
-if(now-last>1000) clicks=0;
-last=now; clicks++;
-if(clicks>=5){clicks=0;document.getElementById('adminModal').style.display='flex'}
+function sendOrder(){
+  const o={name:name.value,phone:phone.value,type:type.value,from:from.value,to:to.value,price:price.value,time:new Date().toLocaleString('ar'),status:'جديد'};
+  if(!o.name||!o.from||!o.to) return alert('عمر الاسم ومن وين ولوين');
+  db.ref('orders').push(o);
+  document.getElementById('msg').innerText='✅ تم إرسال طلبك! السائقين شافوه درك';
+  from.value=''; to.value='';
+}
+function sendChat(){
+  if(!chatMsg.value) return;
+  db.ref('chats').push({msg:chatMsg.value,time:new Date().toLocaleTimeString()});
+  chatMsg.value='';
+}
+// استقبال مباشر
+db.ref('orders').on('value',snap=>{
+  const data=snap.val()||{};
+  const list=Object.values(data).reverse();
+  document.getElementById('count').innerText=list.length;
+  const html=list.map(o=>`<div class="order"><b>${o.type} - ${o.from} ➜ ${o.to}</b><br>👤 ${o.name} - 📞 ${o.phone}<br>💰 ${o.price} MRU - 🕐 ${o.time}<br><small>${o.status}</small></div>`).join('')||'لا يوجد طلبات بعد';
+  document.getElementById('orders').innerHTML=html;
+  document.getElementById('adminOrders').innerHTML=html;
 });
-function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-function hashCode(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000000007}return h}
-function login(){
-if(hashCode(document.getElementById('pass').value)===1516258){document.getElementById('adminPanel').style.display='block';alert('مرحباً بك يا مدير ✅')}
-else alert('كلمة السر خاطئة ❌')
-}
-function openWorker(){document.getElementById('workerModal').style.display='flex'}
-function closeWorker(){document.getElementById('workerModal').style.display='none'}
-function wlogin(){
-if(hashCode(document.getElementById('wpass').value)===1508416){document.getElementById('workerPanel').style.display='block';alert('مرحباً بك يا سائق ✅')}
-else alert('كود السائق خاطئ ❌')
-}
-function openChat(role){who=role;document.getElementById('chatWho').innerText='أنت: '+role;document.getElementById('chatModal').style.display='flex';loadMsgs()}
-function closeChat(){document.getElementById('chatModal').style.display='none'}
-function loadMsgs(){
-let msgs=JSON.parse(localStorage.getItem('khadma_chat')||'[]');
-let box=document.getElementById('chatBox');
-box.innerHTML=msgs.length? '' : '<p style="color:#888;font-size:13px;text-align:center">لا توجد رسائل بعد، ابدأ المحادثة 👋</p>';
-msgs.forEach(m=>{
-let d=document.createElement('div');
-d.className='msg'+(m.who===who?' me':'');
-d.innerHTML=m.text+'<small>'+m.who+'</small>';
-box.appendChild(d)
+db.ref('chats').on('value',snap=>{
+  const data=snap.val()||{};
+  document.getElementById('chatBox').innerHTML=Object.values(data).slice(-10).map(c=>`<div>💬 ${c.msg} <small>${c.time}</small></div>`).join('');
 });
-box.scrollTop=box.scrollHeight;
-}
-function sendMsg(){
-let inp=document.getElementById('chatInput');
-if(!inp.value.trim()) return;
-let msgs=JSON.parse(localStorage.getItem('khadma_chat')||'[]');
-msgs.push({who:who,text:inp.value});
-localStorage.setItem('khadma_chat',JSON.stringify(msgs));
-inp.value='';loadMsgs();
-}
+function clearOrders(){ if(confirm('تمسح كامل الطلبات؟')) db.ref('orders').remove(); }
+console.log('Khadma Firebase Connected ✅');
 </script>
 </body>
 </html>
