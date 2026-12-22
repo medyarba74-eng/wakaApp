@@ -3,89 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمة - كل خدماتك في تطبيق واحد</title>
+<title>خدمة - اطلب توصيلة</title>
 <style>
-body{margin:0;font-family:Arial;background:#f8f8f8;color:#111}
-header{background:#14532d;color:white;padding:15px;text-align:center}
-header h1{margin:0}
-.hero{background:#16a34a;color:white;padding:30px 15px;text-align:center}
-.hero h2{margin:0;font-size:24px}
-.btn{display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:20px 15px}
-.card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
-footer{background:#14532d;color:white;text-align:center;padding:20px}
-select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f2f2f2;color:#111;padding-bottom:80px}
+.top{background:#14532d;color:white;padding:18px 15px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:26px} .top p{margin:3px 0 0;font-size:13px;opacity:.9}
+.map{background:#d9e8d0;height:170px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
+.map span{position:absolute;background:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.card{background:white;margin:12px;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+label{font-size:13px;color:#555} select,input{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#f9f9f9}
+.vehicle{display:flex;gap:10px}
+.opt{flex:1;border:2px solid #eee;border-radius:14px;padding:12px 5px;text-align:center;cursor:pointer;background:white}
+.opt.active{border-color:#16a34a;background:#f0fdf4}
+.opt b{display:block;font-size:14px} .opt small{color:#555;font-size:12px}
+.priceBox{background:#14532d;color:white;border-radius:14px;padding:14px;text-align:center;margin-top:12px}
+.priceBox h2{margin:0;font-size:22px}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:17px;margin-top:12px}
+.btn2{display:block;background:#14532d;color:white;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:8px}
+.banky{text-align:center;background:#fef9c3;padding:10px;border-radius:12px;font-weight:bold;font-size:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #eee;padding:10px 0}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#14532d;font-size:13px;font-weight:bold}
+.nav span{display:block;font-size:22px}
 </style>
 </head>
 <body>
-<header><h1>خدمة</h1><p>كل خدماتك في تطبيق واحد</p></header>
-<div class="hero">
-<h2>كل خدماتك في تطبيق واحد</h2>
-<p>توصيل سريع، وخدمات متنوعة في نواكشوط</p>
-<p style="background:white;color:#14532d;padding:10px;border-radius:10px;font-weight:bold;">💳 الدفع عبر Bankily: 34500231</p>
-<a class="btn" href="https://wa.me/22234500231?text=مرحبا، أريد الطلب من خدمة">اطلب الآن عبر واتساب</a>
-</div>
+<div class="top"><h1>خدمة</h1><p>اطلب توصيلة - موتو، سيارة، شاحنة</p></div>
 
-<!-- حاسبة الأسعار -->
-<section>
-<h2 style="text-align:center;color:#14532d;">🧮 احسب سعر كورسك</h2>
-<div class="card" style="text-align:center;">
-<p>من وين؟</p>
+<div class="map">🗺️<span style="top:15px;right:15px;">📍 نواكشوط</span><span style="bottom:15px;left:15px;">🛵 سائق قريب - 2 دقيقة</span></div>
+
+<div class="card">
+<label>📍 من وين؟</label>
 <select id="from"><option value="1">تفرغ زينة</option><option value="1">لكصر</option><option value="2">السبخة</option><option value="2">الميناء</option><option value="2">تيارت</option><option value="3">عرفات</option><option value="3">الرياض</option><option value="3">دار النعيم</option><option value="3">توجونين</option></select>
-<p>إلى وين؟</p>
+<label>🎯 إلى وين؟</label>
 <select id="to"><option value="1">تفرغ زينة</option><option value="1">لكصر</option><option value="2">السبخة</option><option value="2">الميناء</option><option value="2">تيارت</option><option value="3">عرفات</option><option value="3">الرياض</option><option value="3">دار النعيم</option><option value="3">توجونين</option></select>
-<button onclick="calc()" style="background:#16a34a;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;font-size:16px;">احسب السعر</button>
-<h3 id="result" style="color:#14532d;">اختر و اضغط احسب السعر</h3>
-<a id="orderBtn" class="btn" style="display:none;" href="#">اطلب بهذا السعر عبر واتساب</a>
-</div>
-<p style="text-align:center;font-size:13px;color:#555;">🛵 توصيل بالموتو يبدا من 500 أوقية - سريع ورخيص</p>
-</section>
-<script>
-function calc(){
-let f=document.getElementById('from').value;
-let t=document.getElementById('to').value;
-let fromText=document.getElementById('from').options[document.getElementById('from').selectedIndex].text;
-let toText=document.getElementById('to').options[document.getElementById('to').selectedIndex].text;
-let price=500;
-if(f==t) price=500;
-else if(Math.abs(f-t)==1) price=800;
-else if(Math.abs(f-t)==2) price=1200;
-else price=1500;
-document.getElementById('result').innerText='السعر: '+price+' أوقية قديمة';
-let btn=document.getElementById('orderBtn');
-btn.style.display='inline-block';
-btn.href='https://wa.me/22234500231?text='+encodeURIComponent('مرحبا، أريد توصيل من '+fromText+' إلى '+toText+' - السعر '+price+' أوقية');
-}
-</script>
 
-<section>
-<h2 style="text-align:center;color:#14532d;">خدماتنا</h2>
-<div class="card"><h3>🚀 توصيل سريع</h3><p>توصيل طلباتك بسرعة داخل نواكشوط</p></div>
-<div class="card"><h3>🚛 شحن ونقل</h3><p>نقل بضائع بين المدن</p></div>
-</section>
-<section style="padding:25px 15px; background:#f0fdf4;">
-<h2 style="text-align:center; color:#14532d;">🤝 انضم إلينا في خدمة</h2>
-<p style="text-align:center; color:#555;">اشتغل معنا واربح مع كل توصيلة</p>
-<div style="display:grid; gap:15px; margin-top:20px;">
-<div style="background:white; padding:20px; border-radius:15px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.08);">
-<div style="font-size:45px;">🛵</div>
-<h3 style="color:#14532d;">عامل توصيل</h3>
-<p style="color:#555; font-size:14px;">توصيل طلبات داخل المدينة بالموتو أو السيارة</p>
-<p style="font-size:13px; color:#16a34a;">✅ أرباح يومية ✅ عمل حر</p>
-<p style="background:#fef9c3;padding:8px;border-radius:8px;font-weight:bold;font-size:14px;">💰 عمولة 10% فقط على كل توصيلة</p>
-<a href="https://wa.me/22234500231?text=مرحبا، أريد الانضمام كعامل توصيل في خدمة" style="display:block; background:#25D366; color:white; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:10px;">سجل الآن عبر واتساب</a>
+<label>اختر وسيلة النقل:</label>
+<div class="vehicle">
+<div class="opt active" onclick="selectV(this,'moto')"><div style="font-size:30px;">🛵</div><b>موتو</b><small>سريع ورخيص</small></div>
+<div class="opt" onclick="selectV(this,'car')"><div style="font-size:30px;">🚗</div><b>سيارة</b><small>مريح</small></div>
+<div class="opt" onclick="selectV(this,'truck')"><div style="font-size:30px;">🚛</div><b>شاحنة</b><small>بضائع</small></div>
 </div>
-<div style="background:white; padding:20px; border-radius:15px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.08);">
-<div style="font-size:45px;">🚛</div>
-<h3 style="color:#14532d;">سائق شاحنة</h3>
-<p style="color:#555; font-size:14px;">نقل بضائع وشحن بين المدن والولايات</p>
-<p style="font-size:13px; color:#16a34a;">✅ رحلات مضمونة ✅ دفع سريع</p>
-<p style="background:#fef9c3;padding:8px;border-radius:8px;font-weight:bold;font-size:14px;">💰 عمولة 10% فقط على كل رحلة</p>
-<a href="https://wa.me/22234500231?text=مرحبا، أريد الانضمام كسائق شاحنة في خدمة" style="display:block; background:#14532d; color:white; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:10px;">سجل الآن عبر واتساب</a>
+
+<div class="priceBox"><div style="font-size:13px;opacity:.8;">السعر التقديري</div><h2 id="price">500 أوقية</h2><div id="time" style="font-size:13px;">يوصل في ~ 12 دقيقة</div></div>
+<a class="btn" id="orderBtn" href="#">اطلب الآن عبر واتساب</a>
+<div class="banky">💳 الدفع عبر Bankily: 34500231</div>
 </div>
+
+<div class="card" style="text-align:center;">
+<h3 style="margin:0;color:#14532d;">🤝 انضم كسائق في خدمة</h3>
+<p style="color:#555;font-size:14px;">اربح مع كل كورس - عمولة 10% فقط</p>
+<a class="btn2" href="https://wa.me/22234500231?text=مرحبا، أريد الانضمام كسائق في خدمة">سجل كسائق 🛵 🚗 🚛</a>
 </div>
-<p style="text-align:center; margin-top:15px; font-size:13px; color:#555;">طريقة الدفع: الزبون يدفع عبر Bankily على الرقم <b>34500231</b> ويرسل لقطة شاشة، ونحن نرسل للسائق 90% بعد كل كورس.</p>
-</section>
-<footer><p>خدمة - كل خدماتك في تطبيق واحد</p><p>Developed by Mohamed Mahmoudi</p><p>واتساب / Bankily: +222 34500231</p></footer>
+
+<div class="card"><h3 style="text-align:center;color:#14532d;margin:0;">⭐ سائقون قريبون منك</h3><p>🛵 أحمد - موتو - ⭐ 4.9 - على بعد 2 دقيقة<br>🚗 محمد - سيارة - ⭐ 4.8 - على بعد 4 دقائق<br>🚛 علي - شاحنة - ⭐ 5.0 - على بعد 6 دقائق</p></div>
+
+<div class="nav"><a href="#"><span>🏠</span>الرئيسية</a><a href="#"><span>🧮</span>الأسعار</a><a href="https://wa.me/22234500231"><span>💬</span>واتساب</a><a href="#"><span>👤</span>حسابي</a></div>
+
+<script>
+let vehicle='moto';
+function selectV(el,v){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');vehicle=v;updatePrice();}
+function basePrice(){let f=+document.getElementById('from').value;let t=+document.getElementById('to').value;if(f==t)return 500;if(Math.abs(f-t)==1)return 800;if(Math.abs(f-t)==2)return 1200;return 1500;}
+function updatePrice(){let b=basePrice();let p=b;let time='~ 12 دقيقة';if(vehicle=='car'){p=Math.round(b*1.6);time='~ 18 دقيقة';}if(vehicle=='truck'){p=b*10;time='~ 30 دقيقة';}document.getElementById('price').innerText=p+' أوقية';document.getElementById('time').innerText='يوصل في '+time;let from=document.getElementById('from').options[document.getElementById('from').selectedIndex].text;let to=document.getElementById('to').options[document.getElementById('to').selectedIndex].text;let vname=vehicle=='moto'?'موتو':vehicle=='car'?'سيارة':'شاحنة';document.getElementById('orderBtn').href='https://wa.me/22234500231?text='+encodeURIComponent('مرحبا خدمة، أريد '+vname+' من '+from+' إلى '+to+' - السعر '+p+' أوقية');}
+document.getElementById('from').onchange=updatePrice;document.getElementById('to').onchange=updatePrice;updatePrice();
+</script>
 </body>
 </html>
