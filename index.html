@@ -1,45 +1,45 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Khadma - نواكشوط</title>
-<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7E6}header{background:#111;color:#fff;padding:16px;text-align:center}header b{color:#FFC400;font-size:24px}.wrap{max-width:480px;margin:auto;padding:12px}.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #0001}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:13px;border:0;border-radius:12px;background:#FFC400;font-weight:800;font-size:16px;margin:4px 0}button.dark{background:#111;color:#FFC400}button.green{background:#00C853;color:#fff}button.blue{background:#2196F3;color:#fff}.order{border:2px solid #FFC400;border-radius:12px;padding:12px;margin:10px 0;background:#FFFEF5}.order.done{border-color:#00C853;background:#F0FFF4}.ok{color:green;font-weight:700}.new{animation:blink 1s infinite}@keyframes blink{50%{opacity:.6}}</style>
-</head>
-<body>
-<header><b>KHADMA</b><div style="font-size:13px">توصيل + نقل - نواكشوط ⚡</div></header>
-<div class="wrap">
-<div id="login" class="card" style="display:none"><h3 id="loginTitle">دخول</h3><input id="pass" type="password" placeholder="كلمة السر / كود السائق"><input id="phoneLogin" placeholder="رقم واتساب (للسائق برك)"><button onclick="checkPass()">دخول</button><p id="loginErr" style="color:red"></p><p style="text-align:center"><a href="#" onclick="showReg()">سائق جديد؟ سجل هنا</a></p></div>
-<div id="register" class="card" style="display:none"><h3>🛵 تسجيل سائق جديد</h3><input id="dName" placeholder="اسم السائق"><input id="dPhone" placeholder="رقم واتساب"><select id="dVehicle"><option>موتو 🛵</option><option>سيارة 🚕</option></select><select id="dZone"><option>تفرغ زينة</option><option>تيارت</option><option>عرفات</option><option>المطار</option></select><input id="dCode" placeholder="كود خاص - مثلا medy123"><button class="green" onclick="registerDriver()">سجلني ✅</button><p id="regMsg" class="ok"></p></div>
-
-<div id="client" class="card" style="display:none"><h3>📦 اطلب درك</h3><input id="name" placeholder="اسمك"><input id="phone" placeholder="رقم واتساب"><select id="type"><option value="توصيل">📦 توصيل</option><option value="تاكسي">🚕 تاكسي</option></select><input id="from" placeholder="من وين؟ - تفرغ زينة"><input id="to" placeholder="لوين؟ - المطار"><input id="price" type="number" placeholder="السعر MRU - 150"><button onclick="sendOrder()">اطلب الآن ⚡</button><p id="msg" class="ok"></p><h4>📍 حالة طلبك</h4><div id="myOrders"></div><h4>💬 محادثة</h4><div id="chatBox" style="background:#FFF7E6;padding:10px;border-radius:10px;min-height:60px"></div><input id="chatMsg" placeholder="اكتب رسالتك..."><button class="dark" onclick="sendChat()">إرسال</button></div>
-
-<div id="driver" class="card" style="display:none"><h3>🛵 مرحبا <span id="driverName"></span></h3><p id="driverInfo"></p><div id="orders"></div></div>
-<div id="admin" class="card" style="display:none"><h3>👑 لوحة المدير</h3><p>عدد الطلبات: <b id="count">0</b></p><div id="driversList"></div><div id="adminOrders"></div><button class="dark" onclick="clearOrders()">مسح الطلبات</button></div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyBfGDnoNWqsVXndVl5AK-rGKBrv1-24FsI",authDomain:"khadma-app-ebde2.firebaseapp.com",databaseURL:"https://khadma-app-ebde2-default-rtdb.firebaseio.com",projectId:"khadma-app-ebde2",storageBucket:"khadma-app-ebde2.firebasestorage.app",messagingSenderId:"993444222863",appId:"1:993444222863:web:0bd8e9a26a62bffb2d5dfa",measurementId:"G-QCRJ996LW6"};
-firebase.initializeApp(firebaseConfig);const db=firebase.database();
-const params=new URLSearchParams(location.search);let view=params.get('view')||'client';let drivers={};let currentDriver=null;let myPhone=localStorage.getItem('khadma_phone')||'';
-if(myPhone) document.getElementById('phone').value=myPhone;
-db.ref('drivers').on('value',s=>{drivers=s.val()||{};document.getElementById('driversList').innerHTML=Object.values(drivers).map(d=>`<div class="order">🛵 <b>${d.name}</b> - 📞 ${d.phone}<br>${d.vehicle} - ${d.zone}</div>`).join('')||'لا يوجد سائقين';});
-if(view==='client')document.getElementById('client').style.display='block';else{document.getElementById('login').style.display='block';document.getElementById('loginTitle').innerText=view==='admin'?'👑 دخول المدير':'🛵 دخول السائق';}
-function showReg(){login.style.display='none';register.style.display='block';}
-function registerDriver(){const d={name:dName.value,phone:dPhone.value,vehicle:dVehicle.value,zone:dZone.value,code:dCode.value};if(!d.name||!d.phone||!d.code)return alert('عمر كامل الخانات');db.ref('drivers').push(d);document.getElementById('regMsg').innerText='✅ تم تسجيلك! درك ادخل بكودك: '+d.code;}
-function checkPass(){if(view==='admin'){if(pass.value==='khadma2026'){login.style.display='none';admin.style.display='block';}else loginErr.innerText='كلمة السر غالطة';return;}const found=Object.values(drivers).find(d=>d.code===pass.value&&d.phone===phoneLogin.value);if(found){currentDriver=found;login.style.display='none';driver.style.display='block';driverName.innerText=found.name;driverInfo.innerText=found.vehicle+' - '+found.zone;}else loginErr.innerText='الكود ولا الرقم غالط';}
-function sendOrder(){const o={name:name.value,phone:phone.value,type:type.value,from:from.value,to:to.value,price:price.value,time:new Date().toLocaleString('ar'),status:'جديد',driver:'',driverPhone:''};if(!o.name||!o.from||!o.to)return alert('عمر الاسم ومن وين ولوين');localStorage.setItem('khadma_phone',o.phone);myPhone=o.phone;db.ref('orders').push(o);document.getElementById('msg').innerText='✅ تم إرسال طلبك! استنى السائق يقبلو';from.value='';to.value='';}
-function sendChat(){if(!chatMsg.value)return;db.ref('chats').push({msg:chatMsg.value,time:new Date().toLocaleTimeString()});chatMsg.value='';}
-function acceptOrder(key){if(!currentDriver)return alert('ادخل كسائق أولا');db.ref('orders/'+key).update({status:'تم القبول ✅',driver:currentDriver.name,driverPhone:currentDriver.phone});alert('تم قبول الطلب! اتصل بالزبون');}
-function finishOrder(key){db.ref('orders/'+key).update({status:'تم التوصيل ✅'});}
-db.ref('orders').on('value',snap=>{const d=snap.val()||{};const entries=Object.entries(d).reverse();document.getElementById('count').innerText=entries.length;
- // للسائق: كل الطلبات
- document.getElementById('orders').innerHTML=entries.map(([k,o])=>`<div class="order ${o.status.includes('تم التوصيل')?'done':''}"><span class="new">🆕</span> <b>${o.type} - ${o.from} ➜ ${o.to}</b><br>👤 ${o.name} - 📞 ${o.phone}<br>💰 ${o.price} MRU - ${o.time}<br>📌 الحالة: <b>${o.status}</b><br>${o.driver?`🛵 السائق: ${o.driver} - ${o.driverPhone}`:''}<br>${o.status==='جديد'?`<button class="green" onclick="acceptOrder('${k}')">قبول الطلب ✅</button>`:''}${o.status.includes('القبول')?`<button class="blue" onclick="finishOrder('${k}')">تم التوصيل ✅</button>`:''}</div>`).join('')||'لا يوجد طلبات';
- document.getElementById('adminOrders').innerHTML=document.getElementById('orders').innerHTML;
- // للزبون: برك طلباتو هو
- const mine=entries.filter(([k,o])=>o.phone===myPhone);
- document.getElementById('myOrders').innerHTML=mine.map(([k,o])=>`<div class="order"><b>${o.from} ➜ ${o.to}</b> - 💰 ${o.price} MRU<br>📌 <b>${o.status}</b><br>${o.driver?`🛵 سائقك: ${o.driver} - 📞 <a href="tel:${o.driverPhone}">${o.driverPhone}</a>`: '⏳ نستناو سائق يقبل...'}</div>`).join('')||'لا يوجد طلبات بعد';
-});
-db.ref('chats').on('value',snap=>{const d=snap.val()||{};document.getElementById('chatBox').innerHTML=Object.values(d).slice(-10).map(c=>`<div>💬 ${c.msg} <small>${c.time}</small></div>`).join('');});
-function clearOrders(){if(confirm('تمسح كامل الطلبات؟'))db.ref('orders').remove();}
-</script></body></html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHADMA - خدمة توصيل ونقل في نواكشوط</title>
+<meta name="description" content="KHADMA - اطلب توصيل او تاكسي في نواكشوط، سعر ثابت قبل الطلب">
+<style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, Tahoma, sans-serif; }
+  body { margin: 0; background: #FFF7E6; color: #111; padding-bottom: 30px; }
+  header { background: #111; color: white; padding: 18px 14px; text-align: center; position: sticky; top: 0; z-index: 10; }
+  header b { color: #FFC400; font-size: 28px; letter-spacing: 2px; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #ddd; }
+  .badge { background: #FFC400; color: #111; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; display: inline-block; margin-top: 8px; }
+  .wrap { max-width: 520px; margin: auto; padding: 12px; }
+  .card { background: white; border-radius: 20px; padding: 16px; margin: 12px 0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+  .card h3 { margin-top: 0; }
+  .card h4 { margin-bottom: 6px; }
+  .hero { background: linear-gradient(135deg, #FFC400, #FF8A00); color: #111; text-align: center; padding: 18px; border-radius: 20px; }
+  .hero h2 { margin: 0; font-size: 22px; }
+  .hero p { margin: 6px 0; }
+  .prices { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; text-align: center; }
+  .price-box { background: #FFF7E6; border: 1px solid #FFE28A; border-radius: 12px; padding: 10px 4px; }
+  .price-box b { display: block; font-size: 18px; }
+  .price-box span { font-size: 12px; color: #666; }
+  label { font-size: 13px; font-weight: 700; color: #444; }
+  input, select, textarea { width: 100%; padding: 13px; margin: 6px 0 10px; border: 1.5px solid #ddd; border-radius: 12px; font-size: 15px; background: #FFFDF5; }
+  input:focus, select:focus { outline: none; border-color: #FFC400; }
+  button { width: 100%; padding: 14px; border: 0; border-radius: 13px; background: #FFC400; font-weight: 800; font-size: 16px; cursor: pointer; margin: 5px 0; }
+  button:active { transform: scale(0.98); }
+  button.dark { background: #111; color: #FFC400; }
+  button.green { background: #00C853; color: white; }
+  button.blue { background: #2196F3; color: white; }
+  button.outline { background: white; border: 2px solid #111; }
+  .order { border: 2px solid #FFC400; border-radius: 14px; padding: 12px; margin: 10px 0; background: #FFFEF5; }
+  .order.done { border-color: #00C853; background: #F0FFF4; }
+  .order.accepted { border-color: #2196F3; background: #F0F7FF; }
+  .ok { color: green; font-weight: 700; }
+  .small { font-size: 12px; color: #777; }
+  .steps { display: flex; justify-content: space-between; text-align: center; font-size: 12px; margin: 10px 0; }
+  .steps div { flex: 1; }
+  .steps b { display: block; font-size: 22px; }
+  .chat-msg { background: #FFF7E6; padding: 8px 10px; border-radius: 10px; margin: 5px 0; }
+  .map-box { height: 160px; background: #E8F5E9; border-radius: 14px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: #2E7D32; margin: 10px 0; border: 1px dashed #81C784; }
+  .driver
