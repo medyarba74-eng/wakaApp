@@ -14,6 +14,7 @@ header h1{margin:0}
 section{padding:20px 15px}
 .card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
 footer{background:#14532d;color:white;text-align:center;padding:20px}
+select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
 </style>
 </head>
 <body>
@@ -24,6 +25,39 @@ footer{background:#14532d;color:white;text-align:center;padding:20px}
 <p style="background:white;color:#14532d;padding:10px;border-radius:10px;font-weight:bold;">💳 الدفع عبر Bankily: 34500231</p>
 <a class="btn" href="https://wa.me/22234500231?text=مرحبا، أريد الطلب من خدمة">اطلب الآن عبر واتساب</a>
 </div>
+
+<!-- حاسبة الأسعار -->
+<section>
+<h2 style="text-align:center;color:#14532d;">🧮 احسب سعر كورسك</h2>
+<div class="card" style="text-align:center;">
+<p>من وين؟</p>
+<select id="from"><option value="1">تفرغ زينة</option><option value="1">لكصر</option><option value="2">السبخة</option><option value="2">الميناء</option><option value="2">تيارت</option><option value="3">عرفات</option><option value="3">الرياض</option><option value="3">دار النعيم</option><option value="3">توجونين</option></select>
+<p>إلى وين؟</p>
+<select id="to"><option value="1">تفرغ زينة</option><option value="1">لكصر</option><option value="2">السبخة</option><option value="2">الميناء</option><option value="2">تيارت</option><option value="3">عرفات</option><option value="3">الرياض</option><option value="3">دار النعيم</option><option value="3">توجونين</option></select>
+<button onclick="calc()" style="background:#16a34a;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;font-size:16px;">احسب السعر</button>
+<h3 id="result" style="color:#14532d;">اختر و اضغط احسب السعر</h3>
+<a id="orderBtn" class="btn" style="display:none;" href="#">اطلب بهذا السعر عبر واتساب</a>
+</div>
+<p style="text-align:center;font-size:13px;color:#555;">🛵 توصيل بالموتو يبدا من 500 أوقية - سريع ورخيص</p>
+</section>
+<script>
+function calc(){
+let f=document.getElementById('from').value;
+let t=document.getElementById('to').value;
+let fromText=document.getElementById('from').options[document.getElementById('from').selectedIndex].text;
+let toText=document.getElementById('to').options[document.getElementById('to').selectedIndex].text;
+let price=500;
+if(f==t) price=500;
+else if(Math.abs(f-t)==1) price=800;
+else if(Math.abs(f-t)==2) price=1200;
+else price=1500;
+document.getElementById('result').innerText='السعر: '+price+' أوقية قديمة';
+let btn=document.getElementById('orderBtn');
+btn.style.display='inline-block';
+btn.href='https://wa.me/22234500231?text='+encodeURIComponent('مرحبا، أريد توصيل من '+fromText+' إلى '+toText+' - السعر '+price+' أوقية');
+}
+</script>
+
 <section>
 <h2 style="text-align:center;color:#14532d;">خدماتنا</h2>
 <div class="card"><h3>🚀 توصيل سريع</h3><p>توصيل طلباتك بسرعة داخل نواكشوط</p></div>
