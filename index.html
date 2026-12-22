@@ -45,10 +45,11 @@ body{background:#f5f5f5;padding-bottom:90px}
 <div class="card" onclick="select(this)"><div class="em">🚗</div><b>نقل</b></div>
 </div>
 <div class="map" style="padding:0;overflow:hidden">
-<iframe src="https://www.google.com/maps?q=Nouakchott,Mauritania&output=embed" width="100%" height="190" style="border:0" loading="lazy"></iframe>
+<iframe id="mapFrame" src="https://www.google.com/maps?q=Nouakchott,Mauritania&output=embed" width="100%" height="190" style="border:0" loading="lazy"></iframe>
 <div class="loc">📍 <b>نواكشوط</b> - Mauritanie</div>
 </div>
 <div class="carbox"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400"><div class="t"><b>سيارة قريبة منك</b><p>⭐ 4.9 • 2 دقيقة</p></div><div class="badge">✅ تم التوصيل بنجاح</div></div>
+<button class="btn" style="background:#111;color:#fff" onclick="locateMe()">📍 حدد موقعي تلقائياً</button>
 <button class="btn" onclick="alert('تم استلام طلبك! سيصلك سائق قريباً 🚕')">اطلب الآن</button>
 <button class="btn2" onclick="window.open('https://wa.me/22234500231?text=السلام عليكم، أريد طلب خدمة','_blank')">اطلب عبر واتساب 💬</button>
 <div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div onclick="openWorker()">🚗<br>سائق</div><div>👤<br>حسابي</div></div>
@@ -75,6 +76,15 @@ body{background:#f5f5f5;padding-bottom:90px}
 </div>
 </div></div>
 <script>
+function locateMe(){
+if(!navigator.geolocation){alert('هاتفك ما يدعم GPS');return}
+alert('جاري تحديد موقعك...');
+navigator.geolocation.getCurrentPosition(function(pos){
+let lat=pos.coords.latitude, lng=pos.coords.longitude;
+document.getElementById('mapFrame').src='https://www.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+alert('تم تحديد موقعك ✅');
+},function(){alert('فعل GPS واسمح للموقع ❌')});
+}
 function select(el){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
 let clicks=0,last=0;
 document.getElementById('logo').addEventListener('click',()=>{
