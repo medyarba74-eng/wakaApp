@@ -1,45 +1,92 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHADMA - خدمة توصيل ونقل في نواكشوط</title>
-<meta name="description" content="KHADMA - اطلب توصيل او تاكسي في نواكشوط، سعر ثابت قبل الطلب">
-<style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, Tahoma, sans-serif; }
-  body { margin: 0; background: #FFF7E6; color: #111; padding-bottom: 30px; }
-  header { background: #111; color: white; padding: 18px 14px; text-align: center; position: sticky; top: 0; z-index: 10; }
-  header b { color: #FFC400; font-size: 28px; letter-spacing: 2px; }
-  header p { margin: 4px 0 0; font-size: 13px; color: #ddd; }
-  .badge { background: #FFC400; color: #111; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; display: inline-block; margin-top: 8px; }
-  .wrap { max-width: 520px; margin: auto; padding: 12px; }
-  .card { background: white; border-radius: 20px; padding: 16px; margin: 12px 0; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
-  .card h3 { margin-top: 0; }
-  .card h4 { margin-bottom: 6px; }
-  .hero { background: linear-gradient(135deg, #FFC400, #FF8A00); color: #111; text-align: center; padding: 18px; border-radius: 20px; }
-  .hero h2 { margin: 0; font-size: 22px; }
-  .hero p { margin: 6px 0; }
-  .prices { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; text-align: center; }
-  .price-box { background: #FFF7E6; border: 1px solid #FFE28A; border-radius: 12px; padding: 10px 4px; }
-  .price-box b { display: block; font-size: 18px; }
-  .price-box span { font-size: 12px; color: #666; }
-  label { font-size: 13px; font-weight: 700; color: #444; }
-  input, select, textarea { width: 100%; padding: 13px; margin: 6px 0 10px; border: 1.5px solid #ddd; border-radius: 12px; font-size: 15px; background: #FFFDF5; }
-  input:focus, select:focus { outline: none; border-color: #FFC400; }
-  button { width: 100%; padding: 14px; border: 0; border-radius: 13px; background: #FFC400; font-weight: 800; font-size: 16px; cursor: pointer; margin: 5px 0; }
-  button:active { transform: scale(0.98); }
-  button.dark { background: #111; color: #FFC400; }
-  button.green { background: #00C853; color: white; }
-  button.blue { background: #2196F3; color: white; }
-  button.outline { background: white; border: 2px solid #111; }
-  .order { border: 2px solid #FFC400; border-radius: 14px; padding: 12px; margin: 10px 0; background: #FFFEF5; }
-  .order.done { border-color: #00C853; background: #F0FFF4; }
-  .order.accepted { border-color: #2196F3; background: #F0F7FF; }
-  .ok { color: green; font-weight: 700; }
-  .small { font-size: 12px; color: #777; }
-  .steps { display: flex; justify-content: space-between; text-align: center; font-size: 12px; margin: 10px 0; }
-  .steps div { flex: 1; }
-  .steps b { display: block; font-size: 22px; }
-  .chat-msg { background: #FFF7E6; padding: 8px 10px; border-radius: 10px; margin: 5px 0; }
-  .map-box { height: 160px; background: #E8F5E9; border-radius: 14px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: #2E7D32; margin: 10px 0; border: 1px dashed #81C784; }
-  .driver
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHADMA - عمولة فورية</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7E6}header{background:#111;color:#fff;padding:16px;text-align:center}header b{color:#FFC400;font-size:26px}.wrap{max-width:520px;margin:auto;padding:12px}.card{background:#fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #0001}input,select{width:100%;padding:13px;margin:6px 0 10px;border:1.5px solid #ddd;border-radius:12px}button{width:100%;padding:14px;border:0;border-radius:13px;background:#FFC400;font-weight:800;font-size:16px;margin:5px 0}button.dark{background:#111;color:#FFC400}button.green{background:#00C853;color:#fff}button.blue{background:#2196F3;color:#fff}button.red{background:#FF3B30;color:#fff}.order{border:2px solid #FFC400;border-radius:14px;padding:12px;margin:10px 0;background:#FFFEF5}.ok{color:green;font-weight:700}.small{font-size:12px;color:#777}.wallet{background:linear-gradient(135deg,#111,#333);color:#fff;border-radius:14px;padding:14px;text-align:center}.wallet b{color:#FFC400;font-size:24px}.debt{background:#FFE8E8;border:1.5px solid #FF3B30;border-radius:12px;padding:10px;text-align:center}</style>
+</head>
+<body>
+<header><b>KHADMA</b><div style="font-size:13px">عمولة 20% تتحسب فور القبول ⚡</div></header>
+<div class="wrap">
+<div id="login" class="card" style="display:none"><h3 id="loginTitle">دخول</h3><input id="pass" type="password" placeholder="كود السائق / كلمة سر المدير"><input id="phoneLogin" placeholder="رقم واتساب (سائق)"><button onclick="checkPass()">دخول</button><p id="loginErr" style="color:red"></p><p style="text-align:center"><a href="#" onclick="showReg()">سائق جديد؟ سجل هنا</a></p></div>
+<div id="register" class="card" style="display:none"><h3>🛵 تسجيل سائق</h3><input id="dName" placeholder="اسم السائق"><input id="dPhone" placeholder="رقم واتساب"><select id="dVehicle"><option>موتو 🛵</option><option>سيارة 🚕</option></select><select id="dZone"><option>تفرغ زينة</option><option>تيارت</option><option>عرفات</option></select><input id="dCode" placeholder="كود خاص"><button class="green" onclick="registerDriver()">سجلني ✅</button><p id="regMsg" class="ok"></p></div>
+
+<div id="client" class="card" style="display:none"><h3>📦 اطلب درك</h3><input id="name" placeholder="اسمك"><input id="phone" placeholder="رقم واتساب"><select id="type"><option value="توصيل">📦 توصيل</option><option value="تاكسي">🚕 تاكسي</option></select><input id="from" placeholder="من وين؟"><input id="to" placeholder="لوين؟"><input id="price" type="number" placeholder="السعر MRU - 150"><select id="payMethod"><option value="كاش 💵">💵 كاش</option><option value="Bankily 📱">📱 Bankily</option></select><input id="bankilyRef" placeholder="رقم عملية Bankily (إذا اخترت Bankily)"><button onclick="sendOrder()">اطلب الآن ⚡</button><p id="msg" class="ok"></p><h4>📍 حالة طلبك</h4><div id="myOrders"></div></div>
+
+<div id="driver" class="card" style="display:none">
+<h3>🛵 مرحبا <span id="driverName"></span></h3>
+<div class="wallet">💰 رصيدك من التوصيل<br><b id="driverEarn">0 MRU</b><br><span class="small">بعد خصم عمولة KHADMA 20%</span></div>
+<div id="debtBox" class="debt" style="display:none">⚠️ عليك عمولة لـ KHADMA: <b id="driverDebt">0 MRU</b><br><span class="small">حولها لـ Bankily: <b id="adminBankily">22222222</b></span><br><input id="commRef" placeholder="رقم عملية تحويل العمولة"><button class="red" onclick="payCommission()">خلصت العمولة ✅</button></div>
+<p class="small">كي تقبل طلب، العمولة تنحسب فورا. لازم تخلصها قبل ما تقبل طلب جديد.</p>
+<div id="orders"></div></div>
+
+<div id="admin" class="card" style="display:none"><h3>👑 لوحة المدير - عمولتك</h3>
+<div class="wallet">💰 عمولتك الكلية<br><b id="totalCommission">0 MRU</b><br><span class="small">20% من كل الطلبات المقبولة</span></div>
+<p>طلبات: <b id="count">0</b> • مبيعات: <b id="totalSales">0 MRU</b></p>
+<h4>💳 عمولات غير مدفوعة:</h4><div id="debtsList"></div>
+<h4>📦 كل الطلبات:</h4><div id="adminOrders"></div>
+<button class="dark" onclick="clearOrders()">مسح الطلبات</button></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBfGDnoNWqsVXndVl5AK-rGKBrv1-24FsI",authDomain:"khadma-app-ebde2.firebaseapp.com",databaseURL:"https://khadma-app-ebde2-default-rtdb.firebaseio.com",projectId:"khadma-app-ebde2",storageBucket:"khadma-app-ebde2.firebasestorage.app",messagingSenderId:"993444222863",appId:"1:993444222863:web:0bd8e9a26a62bffb2d5dfa",measurementId:"G-QCRJ996LW6"};
+firebase.initializeApp(firebaseConfig);const db=firebase.database();
+const COMMISSION_RATE=0.20; // 20% عمولة - تقدر تبدلها لـ 0.10 = 10%
+const ADMIN_BANKILY="34500231"; // <-- بدل برقم Bankily تاعك
+document.getElementById('adminBankily').innerText=ADMIN_BANKILY;
+const params=new URLSearchParams(location.search);let view=params.get('view')||'client';let drivers={};let currentDriver=null;let myPhone=localStorage.getItem('khadma_phone')||'';if(myPhone)phone.value=myPhone;
+db.ref('drivers').on('value',s=>{drivers=s.val()||{};});
+if(view==='client')client.style.display='block';else{login.style.display='block';loginTitle.innerText=view==='admin'?'👑 دخول المدير':'🛵 دخول السائق';}
+function showReg(){login.style.display='none';register.style.display='block';}
+function registerDriver(){const d={name:dName.value,phone:dPhone.value,vehicle:dVehicle.value,zone:dZone.value,code:dCode.value};if(!d.name||!d.phone||!d.code)return alert('عمر كامل الخانات');db.ref('drivers').push(d);regMsg.innerText='✅ تم تسجيلك!';}
+function checkPass(){if(view==='admin'){if(pass.value==='khadma2026'){login.style.display='none';admin.style.display='block';}else loginErr.innerText='غالطة';return;}const f=Object.values(drivers).find(d=>d.code===pass.value&&d.phone===phoneLogin.value);if(f){currentDriver=f;login.style.display='none';driver.style.display='block';driverName.innerText=f.name;}else loginErr.innerText='الكود ولا الرقم غالط';}
+function sendOrder(){const o={name:name.value,phone:phone.value,type:type.value,from:from.value,to:to.value,price:Number(price.value||0),pay:payMethod.value,bankilyRef:bankilyRef.value,time:new Date().toLocaleString('ar'),status:'جديد',driver:'',driverPhone:'',commission:0,commissionPaid:false,driverEarn:0};if(!o.name||!o.from||!o.to)return alert('عمر الاسم ومن وين ولوين');localStorage.setItem('khadma_phone',o.phone);myPhone=o.phone;db.ref('orders').push(o);msg.innerText='✅ تم إرسال طلبك!';}
+function acceptOrder(k,price){
+  if(!currentDriver) return alert('ادخل كسائق');
+  // حساب العمولة فورا
+  const comm=Math.round(price*COMMISSION_RATE);
+  const earn=price-comm;
+  // تحقق: إذا عليه دين قديم، ما يقبل جديد
+  db.ref('orders').once('value',snap=>{
+    const all=Object.values(snap.val()||{}).filter(o=>o.driverPhone===currentDriver.phone && !o.commissionPaid && o.status!=='جديد');
+    const oldDebt=all.reduce((s,o)=>s+Number(o.commission||0),0);
+    if(oldDebt>0) return alert('⚠️ عليك عمولة قديمة '+oldDebt+' MRU. خلصها أولا باش تقبل طلب جديد');
+    db.ref('orders/'+k).update({status:'تم القبول ✅',driver:currentDriver.name,driverPhone:currentDriver.phone,commission:comm,driverEarn:earn});
+    alert('✅ قبلت الطلب! عمولة KHADMA: '+comm+' MRU. ربحك: '+earn+' MRU');
+  });
+}
+function payCommission(){
+  if(!commRef.value) return alert('اكتب رقم عملية Bankily');
+  // نلقاو أول طلب غير مدفوع لهذا السائق ونخلصو
+  db.ref('orders').once('value',snap=>{
+    const entries=Object.entries(snap.val()||{});
+    const target=entries.find(([k,o])=>o.driverPhone===currentDriver.phone && !o.commissionPaid && o.commission>0);
+    if(!target) return alert('ما عليك دين');
+    db.ref('orders/'+target[0]).update({commissionPaid:true,commRef:commRef.value});
+    alert('✅ تم إرسال إثبات الدفع للمدير');
+  });
+}
+function finishOrder(k){db.ref('orders/'+k).update({status:'تم التوصيل ✅'});}
+db.ref('orders').on('value',snap=>{
+  const d=snap.val()||{};const e=Object.entries(d).reverse();count.innerText=e.length;
+  let totalComm=0,totalSales=0;e.forEach(([k,o])=>{totalSales+=Number(o.price||0);totalComm+=Number(o.commission||0);});
+  totalSales.innerText=totalSales+' MRU';totalCommission.innerText=totalComm+' MRU';
+  // حساب دين السائق الحالي
+  if(currentDriver){
+    const mine=e.filter(([k,o])=>o.driverPhone===currentDriver.phone);
+    const debt=mine.filter(([k,o])=>!o.commissionPaid&&o.commission>0).reduce((s,[k,o])=>s+Number(o.commission||0),0);
+    const earn=mine.filter(([k,o])=>o.status.includes('تم التوصيل')).reduce((s,[k,o])=>s+Number(o.driverEarn||0),0);
+    driverEarn.innerText=earn+' MRU';
+    if(debt>0){debtBox.style.display='block';driverDebt.innerText=debt+' MRU';} else debtBox.style.display='none';
+  }
+  // قائمة الديون للمدير
+  const debts=e.filter(([k,o])=>o.commission>0&&!o.commissionPaid);
+  debtsList.innerHTML=debts.map(([k,o])=>`<div class="order">🛵 ${o.driver} - 📞 ${o.driverPhone}<br>عليه: <b>${o.commission} MRU</b> - طلب: ${o.from} ➜ ${o.to} ${o.commRef?`• إثبات: ${o.commRef} <button onclick="confirmComm('${k}')">تأكيد ✅</button>`:''}</div>`).join('')||'لا يوجد ديون - كل السائقين خلصو ✅';
+  const html=e.map(([k,o])=>`<div class="order"><b>${o.type} - ${o.from} ➜ ${o.to}</b><br>👤 ${o.name} - 💰 ${o.price} MRU - 💳 ${o.pay}<br>📌 ${o.status}<br>${o.commission?`💰 عمولة KHADMA: ${o.commission} MRU - ربح السائق: ${o.driverEarn} MRU - ${o.commissionPaid?'✅ مدفوعة':'⏳ غير مدفوعة'}`:''}<br>${o.driver?`🛵 ${o.driver}`:''}<br>${o.status==='جديد'?`<button class="green" onclick="acceptOrder('${k}',${o.price})">قبول الطلب ✅ - عمولتي ${Math.round(o.price*0.20)} MRU</button>`:''}${o.status.includes('القبول')?`<button class="blue" onclick="finishOrder('${k}')">تم التوصيل ✅</button>`:''}</div>`).join('')||'لا يوجد طلبات';
+  orders.innerHTML=html;adminOrders.innerHTML=html;
+  const mine2=e.filter(([k,o])=>o.phone===myPhone);myOrders.innerHTML=mine2.map(([k,o])=>`<div class="order"><b>${o.from} ➜ ${o.to}</b> - ${o.price} MRU - ${o.pay}<br>📌 ${o.status} ${o.driver?`• 🛵 ${o.driver}`:''}</div>`).join('')||'لا يوجد طلبات';
+});
+function confirmComm(k){db.ref('orders/'+k).update({commissionPaid:true});alert('تم تأكيد استلام العمولة ✅');}
+function clearOrders(){if(confirm('تمسح الطلبات؟'))db.ref('orders').remove();}
+</script></body></html>
