@@ -35,6 +35,10 @@ body{background:#f5f5f5;padding-bottom:90px}
 .order b{display:block}.order small{color:#777}
 .order button{width:auto;padding:8px 14px;margin:6px 4px 0 0;font-size:13px}
 .acc{background:#25D366!important}.rej{background:#eee!important;color:#000!important}
+.chatbox{height:220px;overflow:auto;background:#f5f5f5;border-radius:12px;padding:10px;margin:10px 0}
+.msg{background:#fff;padding:8px 10px;border-radius:12px;margin:6px 0;font-size:14px}
+.msg.me{background:#dcf8c6;text-align:left}
+.msg small{display:block;color:#888;font-size:11px}
 </style>
 </head>
 <body>
@@ -51,8 +55,20 @@ body{background:#f5f5f5;padding-bottom:90px}
 <div class="carbox"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400"><div class="t"><b>سيارة قريبة منك</b><p>⭐ 4.9 • 2 دقيقة</p></div><div class="badge">✅ تم التوصيل بنجاح</div></div>
 <button class="btn" style="background:#111;color:#fff" onclick="locateMe()">📍 حدد موقعي تلقائياً</button>
 <button class="btn" onclick="alert('تم استلام طلبك! سيصلك سائق قريباً 🚕')">اطلب الآن</button>
+<button class="btn" style="background:#fff;border:2px solid #111" onclick="openChat('زبون')">💬 محادثة مع السائق</button>
 <button class="btn2" onclick="window.open('https://wa.me/22234500231?text=السلام عليكم، أريد طلب خدمة','_blank')">اطلب عبر واتساب 💬</button>
-<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div onclick="openWorker()">🚗<br>سائق</div><div>👤<br>حسابي</div></div>
+<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div onclick="openWorker()">🚗<br>سائق</div><div onclick="openChat('زبون')">💬<br>محادثة</div></div>
+
+<!-- المحادثة -->
+<div class="modal" id="chatModal"><div class="box">
+<h3>💬 محادثة داخل التطبيق</h3>
+<p style="font-size:12px;color:#777" id="chatWho">أنت: زبون</p>
+<div class="chatbox" id="chatBox"></div>
+<input id="chatInput" placeholder="اكتب رسالتك...">
+<button onclick="sendMsg()">إرسال ➤</button>
+<button onclick="closeChat()" style="background:#eee;color:#000;margin-top:8px">إغلاق</button>
+</div></div>
+
 <div class="modal" id="adminModal"><div class="box">
 <h3>دخول المدير 🔐</h3>
 <input type="password" id="pass" placeholder="كلمة السر">
@@ -71,17 +87,16 @@ body{background:#f5f5f5;padding-bottom:90px}
 <div id="workerPanel" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:10px">
 <p><b>أهلاً بك يا سائق 👋</b></p>
 <p>💰 أرباح اليوم: <b>0 أوقية جديدة</b></p>
-<div class="order"><b>طلب 1 - توصيل 📦</b><small>من: تفرغ زينة → إلى: عرفات<br>السعر: 80 أوقية جديدة</small><br><button class="acc" onclick="this.innerText='تم القبول ✅';alert('تم قبول الطلب ✅')">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button></div>
-<div class="order"><b>طلب 2 - نقل 🚗</b><small>من: لكصر → إلى: المطار<br>السعر: 120 أوقية جديدة</small><br><button class="acc" onclick="this.innerText='تم القبول ✅';alert('تم قبول الطلب ✅')">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button></div>
+<div class="order"><b>طلب 1 - توصيل 📦</b><small>من: تفرغ زينة → إلى: عرفات<br>السعر: 80 أوقية جديدة</small><br><button class="acc" onclick="this.innerText='تم القبول ✅'">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button><button class="acc" style="background:#111!important" onclick="openChat('سائق')">💬 رد على الزبون</button></div>
+<div class="order"><b>طلب 2 - نقل 🚗</b><small>من: لكصر → إلى: المطار<br>السعر: 120 أوقية جديدة</small><br><button class="acc" onclick="this.innerText='تم القبول ✅'">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button><button class="acc" style="background:#111!important" onclick="openChat('سائق')">💬 رد على الزبون</button></div>
 </div>
 </div></div>
 <script>
+let who='زبون';
 function locateMe(){
 if(!navigator.geolocation){alert('هاتفك ما يدعم GPS');return}
-alert('جاري تحديد موقعك...');
 navigator.geolocation.getCurrentPosition(function(pos){
-let lat=pos.coords.latitude, lng=pos.coords.longitude;
-document.getElementById('mapFrame').src='https://www.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+document.getElementById('mapFrame').src='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude+'&z=16&output=embed';
 alert('تم تحديد موقعك ✅');
 },function(){alert('فعل GPS واسمح للموقع ❌')});
 }
@@ -104,6 +119,28 @@ function closeWorker(){document.getElementById('workerModal').style.display='non
 function wlogin(){
 if(hashCode(document.getElementById('wpass').value)===1508416){document.getElementById('workerPanel').style.display='block';alert('مرحباً بك يا سائق ✅')}
 else alert('كود السائق خاطئ ❌')
+}
+function openChat(role){who=role;document.getElementById('chatWho').innerText='أنت: '+role;document.getElementById('chatModal').style.display='flex';loadMsgs()}
+function closeChat(){document.getElementById('chatModal').style.display='none'}
+function loadMsgs(){
+let msgs=JSON.parse(localStorage.getItem('khadma_chat')||'[]');
+let box=document.getElementById('chatBox');
+box.innerHTML=msgs.length? '' : '<p style="color:#888;font-size:13px;text-align:center">لا توجد رسائل بعد، ابدأ المحادثة 👋</p>';
+msgs.forEach(m=>{
+let d=document.createElement('div');
+d.className='msg'+(m.who===who?' me':'');
+d.innerHTML=m.text+'<small>'+m.who+'</small>';
+box.appendChild(d)
+});
+box.scrollTop=box.scrollHeight;
+}
+function sendMsg(){
+let inp=document.getElementById('chatInput');
+if(!inp.value.trim()) return;
+let msgs=JSON.parse(localStorage.getItem('khadma_chat')||'[]');
+msgs.push({who:who,text:inp.value});
+localStorage.setItem('khadma_chat',JSON.stringify(msgs));
+inp.value='';loadMsgs();
 }
 </script>
 </body>
