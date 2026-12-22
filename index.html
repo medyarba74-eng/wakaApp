@@ -2,24 +2,54 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#14532d">
-<title>خدمة - Khadma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خدمة - توصيل</title>
 <style>
-body{margin:0;font-family:Arial;background:#f2f2f2;text-align:center}
-.top{background:#14532d;color:white;padding:25px}
-.card{background:white;margin:12px;border-radius:18px;padding:18px;text-align:right}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:16px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:10px}
-.price{background:#e8f5e9;padding:12px;border-radius:12px;text-align:center;font-weight:bold;color:#14532d;margin-top:10px}
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px}
+.card{background:#fff;border-radius:15px;padding:15px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+h1{text-align:center;color:#0f766e}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#25D366;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:bold}
+.admin-btn{display:block;text-align:center;margin-top:10px;color:#0f766e}
+.small{color:#666;font-size:14px;text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><h1>خدمة Khadma</h1><p>توصيل ونقل في نواكشوط - سريع وآمن</p><p>Bankily: 34500231
-<div class="top"><h1>خدمة Khadma</h1><p>توصيل ونقل في نواكشوط - سريع وآمن</p><p>Bankily: 34500231</p></div>
-<div class="card"><h3>اطلب كورس الآن</h3><p>من وين؟</p><select><option>تفرغ زينة</option><option>لكصر</option><option>السبخة</option><option>الرياض</option></select><p>لوين؟</p><select><option>الرياض</option><option>تفرغ زينة</option><option>لكصر</option><option>السبخة</option></select><p>رقمك واتساب</p><input placeholder="22234500231"><div class="price">السعر: 1200 أوقية</div><a class="btn" href="https://wa.me/22234500231">اطلب عبر واتساب</a></div>
-<div class="card"><h3>لماذا خدمة؟</h3><p>سائقين موثوقين - أسعار ثابتة - دفع عبر Bankily - متاح 24/24</p></div>
-<div class="card" style="text-align:center;"><a href="admin.html">دخول المدير</a></div>
+<h1>🛵 خدمة</h1>
+<p class="small">توصيل سريع في نواكشوط</p>
+
+<div class="card">
+<h3>اطلب الآن</h3>
+<input id="name" placeholder="اسمك">
+<input id="phone" placeholder="رقم هاتفك - مثال 34XXXXXXXX">
+<select id="from"><option>تفرغ زينة</option><option>الرياض</option><option>عرفات</option><option>دار النعيم</option><option>تيارت</option><option>توجونين</option><option>لكصر</option><option>السبخة</option><option>الميناء</option></select>
+<select id="to"><option>الرياض</option><option>تفرغ زينة</option><option>عرفات</option><option>دار النعيم</option><option>تيارت</option><option>توجونين</option><option>لكصر</option><option>السبخة</option><option>الميناء</option></select>
+<input id="desc" placeholder="واش نوصلو لك؟">
+<p><b>السعر: 1200 أوقية</b></p>
+<button onclick="order()">اطلب عبر واتساب</button>
+<a class="admin-btn" href="#" onclick="showAdmin()">دخول المدير</a>
+</div>
+
+<div class="card" id="admin" style="display:none">
+<h3>لوحة المدير</h3>
+<p>أرباح اليوم: <b>0 أوقية</b></p>
+<p>عدد الطلبات: <b>0</b></p>
+<p>عدد الزبائن: <b>0</b></p>
+<p>Bankily: <b>34500231</b></p>
+<p class="small">لا توجد طلبات بعد. الطلبات الحقيقية ستظهر هنا.</p>
+</div>
+
+<script>
+function order(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let f=document.getElementById('from').value;
+let t=document.getElementById('to').value;
+let d=document.getElementById('desc').value;
+let msg="طلب جديد:%0Aالاسم: "+n+"%0Aالهاتف: "+p+"%0Aمن: "+f+"%0Aإلى: "+t+"%0Aالطلب: "+d+"%0Aالسعر: 1200";
+window.open("https://wa.me/22234500231?text="+msg,"_blank");
+}
+function showAdmin(){document.getElementById('admin').style.display='block';}
+</script>
 </body>
 </html>
