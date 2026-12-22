@@ -3,87 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمة - اطلب توصيلة</title>
+<title>لوحة تحكم خدمة</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f2f2f2;color:#111;padding-bottom:80px}
-.top{background:#14532d;color:white;padding:18px 15px;text-align:center;position:sticky;top:0;z-index:10}
-.top h1{margin:0;font-size:26px} .top p{margin:3px 0 0;font-size:13px;opacity:.9}
-.tabs{display:flex;background:white;margin:12px;border-radius:14px;overflow:hidden}
-.tabs button{flex:1;padding:12px;border:none;font-size:14px;font-weight:bold;cursor:pointer;background:white}
-.tabs button.active{background:#14532d;color:white}
-.map{background:#d9e8d0;height:150px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
-.map span{position:absolute;background:white;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.card{background:white;margin:12px;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
-select{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#f9f9f9}
-.vehicle{display:flex;gap:10px}
-.opt{flex:1;border:2px solid #eee;border-radius:14px;padding:12px 5px;text-align:center;cursor:pointer}
-.opt.active{border-color:#16a34a;background:#f0fdf4}
-.opt b{display:block;font-size:14px} .opt small{color:#555;font-size:12px}
-.priceBox{background:#14532d;color:white;border-radius:14px;padding:14px;text-align:center;margin-top:12px}
-.priceBox h2{margin:0;font-size:22px}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:17px;margin-top:12px}
-.btn2{display:block;background:#14532d;color:white;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:8px}
-.banky{text-align:center;background:#fef9c3;padding:10px;border-radius:12px;font-weight:bold;font-size:14px}
-.stats{display:flex;gap:10px;margin:12px;flex-wrap:wrap}
-.stat{flex:1;min-width:100px;background:white;border-radius:14px;padding:14px;text-align:center}
-.stat b{font-size:20px;color:#14532d;display:block} .stat small{color:#555}
-.order{border:2px solid #16a34a}
-.accept{background:#16a34a;color:white} .reject{background:#fee2e2;color:#991b1b}
-table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px;border-bottom:1px solid #eee;text-align:center}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #eee;padding:10px 0}
-.nav a{flex:1;text-align:center;text-decoration:none;color:#14532d;font-size:13px;font-weight:bold}
-.nav span{display:block;font-size:22px}
+body{margin:0;font-family:Arial;background:#f2f2f2;padding-bottom:30px}
+.top{background:#14532d;color:white;padding:20px;text-align:center}
+.card{background:white;margin:12px;border-radius:18px;padding:16px}
+.stats{display:flex;gap:10px;margin:12px}
+.stat{flex:1;background:white;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:20px;color:#14532d;display:block}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="top"><h1>خدمة</h1><p>اطلب توصيلة - موتو، سيارة، شاحنة</p></div>
-<div class="tabs">
-<button id="tabC" class="active" onclick="show('customer')">🛵 زبون</button>
-<button id="tabD" onclick="show('driver')">🚗 سائق</button>
-<button id="tabA" onclick="show('admin')">👑 تحكم</button>
-</div>
-
-<div id="customer">
-<div class="map">🗺️<span style="top:15px;right:15px;">📍 نواكشوط</span><span style="bottom:15px;left:15px;">🛵 سائق قريب - 2 دقيقة</span></div>
-<div class="card">
-<label>📍 من وين؟</label>
-<select id="from"><option value="1">تفرغ زينة</option><option value="1">لكصر</option><option value="2">السبخة</option><option value="2">الميناء</option><option value="2">تيارت</option><option value="3">عرفات</option><option value="3">الرياض</option><option value="3">دار النعيم</option><option value="3">توجونين</option></select>
-<label>🎯 إلى وين؟</label>
-<select id="to"><option value="1">تفرغ زينة</option><option value="1">لكصر</option><option value="2">السبخة</option><option value="2">الميناء</option><option value="2">تيارت</option><option value="3">عرفات</option><option value="3">الرياض</option><option value="3">دار النعيم</option><option value="3">توجونين</option></select>
-<label>اختر وسيلة النقل:</label>
-<div class="vehicle">
-<div class="opt active" onclick="selectV(this,'moto')"><div style="font-size:30px;">🛵</div><b>موتو</b><small>سريع ورخيص</small></div>
-<div class="opt" onclick="selectV(this,'car')"><div style="font-size:30px;">🚗</div><b>سيارة</b><small>مريح</small></div>
-<div class="opt" onclick="selectV(this,'truck')"><div style="font-size:30px;">🚛</div><b>شاحنة</b><small>بضائع</small></div>
-</div>
-<div class="priceBox"><div style="font-size:13px;opacity:.8;">السعر التقديري</div><h2 id="price">500 أوقية</h2><div id="time" style="font-size:13px;">يوصل في ~ 12 دقيقة</div></div>
-<a class="btn" id="orderBtn" href="#">اطلب الآن عبر واتساب</a>
-<div class="banky">💳 الدفع عبر Bankily: 34500231</div>
-</div>
-</div>
-
-<div id="driver" style="display:none;">
-<div class="card" style="text-align:center;"><b>🟢 أنت متاح الآن - أحمد 🛵</b><p style="color:#555;font-size:14px;margin:5px 0;">عمولة خدمة 10% فقط</p></div>
-<div class="stats"><div class="stat"><b>3,400</b><small>أرباح اليوم</small></div><div class="stat"><b>5</b><small>كورسات</small></div><div class="stat"><b>4.9 ⭐</b><small>تقييمك</small></div></div>
-<div class="card order"><b>🔔 طلب جديد!</b><h3>🛵 موتو - توصيل</h3><p>📍 من: تفرغ زينة - شارع المطار<br>🎯 إلى: الرياض - السوق المركزي<br>📏 6.4 كم - 12 دقيقة</p><div style="background:#f0fdf4;padding:12px;border-radius:12px;"><div style="display:flex;justify-content:space-between;"><span>سعر الكورس:</span><b>1,200</b></div><div style="display:flex;justify-content:space-between;"><span>عمولة (10%):</span><b style="color:red;">- 120</b></div><div style="display:flex;justify-content:space-between;"><span>ربحك:</span><b style="color:#16a34a;">1,080</b></div></div><a class="btn accept" href="#" onclick="alert('تم قبول الكورس!')">✅ قبول الكورس</a><a class="btn reject" href="#">❌ رفض</a></div>
-</div>
-
-<div id="admin" style="display:none;">
-<div class="card" style="text-align:center;background:#14532d;color:white;"><h2 style="margin:0;">👑 لوحة تحكم خدمة</h2><p style="margin:5px 0;opacity:.9;">أهلا بيك محمد محمودي - المدير</p><p style="background:#25D366;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;">💳 رصيد Bankily: 34500231</p></div>
-<div class="stats">
-<div class="stat"><b>1,250</b><small>ربحك اليوم (10%)</small></div>
-<div class="stat"><b>12,500</b><small>مجموع الكورسات</small></div>
-</div>
-<div class="stats">
-<div class="stat"><b>12</b><small>كورس اليوم</small></div>
-<div class="stat"><b>8</b><small>سائق نشط</small></div>
-<div class="stat"><b>24</b><small>زبون جديد</small></div>
-</div>
-<div class="card"><h3 style="margin:0;color:#14532d;">📋 آخر الكورسات</h3>
-<table><tr><th>السائق</th><th>المسار</th><th>السعر</th><th>عمولتك</th></tr>
-<tr><td>أحمد 🛵</td><td>تفرغ زينة → الرياض</td><td>1,200</td><td><b style="color:#16a34a;">120</b></td></tr>
-<tr><td>محمد 🚗</td><td>لكصر → السبخة</td><td>1,500</td><td><b style="color:#16a34a;">150</b></td></tr>
-<tr><td>علي 🚛</td><td>نواكشوط → روصو</td><td>25,000</td><td><b style="color:#16a34a;">2,500</b></td></tr>
-<tr><td>أحمد 🛵</td><td>تفرغ زينة → لكصر</td><td>800</td><td><b
+<div class="top"><h1>لوحة تحكم خدمة</h1><p>اهلا بيك محمد محمودي - المدير</p><p>Bankily: 34500231</p></div>
+<div class="stats"><div class="stat"><b>1,250</b><small>ربحك اليوم</small></div><div class="stat"><b>12,500</b><small>مجموع الكورسات</small></div></div>
+<div class="stats"><div class="stat"><b>12</b><small>كورس اليوم</small></div><div class="stat"><b>8</b><small>سائق نشط</small></div><div class="stat"><b>24</b><small>زبون جديد</small></div></div>
+<div class="card"><h3>اخر الكورسات</h3><p>احمد - تفرغ زينة الى الرياض - 1200 - عمولتك 120<br><br>محمد - لكصر الى السبخة - 1500 - عمولتك 150<br><br>علي - نواكشوط الى روصو - 25000 - عمولتك 2500</p></div>
+<div class="card"><h3>السائقون</h3><p>احمد - متاح - 5 كورسات<br><br>محمد - متاح - 3 كورسات<br><br>علي - في رحلة</p></div>
+<div class="card"><h3>تحويل ارباح السائقين</h3><p>لازم ترسلو اليوم: <b>11,250 اوقية</b></p><a class="btn" href="#">تحويل عبر Bankily</a></div>
+<div class="card" style="text-align:center;"><a href="index.html">الرجوع للموقع الرئيسي</a></div>
 </body>
 </html>
