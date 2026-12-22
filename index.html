@@ -25,12 +25,16 @@ body{background:#f5f5f5;padding-bottom:90px}
 .btn{margin:14px 16px;background:#f5b800;border:0;width:calc(100% - 32px);padding:16px;border-radius:14px;font-size:17px;font-weight:900;cursor:pointer}
 .btn2{margin:0 16px;background:#25D366;color:#fff;border:0;width:calc(100% - 32px);padding:14px;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
 .bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
-.bottom div{text-align:center;font-size:12px;color:#777}.bottom div.active{color:#000;font-weight:900}
+.bottom div{text-align:center;font-size:12px;color:#777;cursor:pointer}.bottom div.active{color:#000;font-weight:900}
 .badge{background:#e8f5e9;color:#1a7a2e;padding:8px 12px;border-radius:12px;font-size:13px}
 .modal{display:none;position:fixed;inset:0;background:#0008;z-index:99;align-items:center;justify-content:center}
-.modal .box{background:#fff;width:90%;max-width:360px;border-radius:18px;padding:20px}
+.modal .box{background:#fff;width:92%;max-width:380px;border-radius:18px;padding:20px;max-height:85vh;overflow:auto}
 .modal input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.modal button{width:100%;padding:13px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:900}
+.modal button{width:100%;padding:13px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:900;cursor:pointer}
+.order{background:#f9f9f9;border-radius:12px;padding:12px;margin:10px 0}
+.order b{display:block}.order small{color:#777}
+.order button{width:auto;padding:8px 14px;margin:6px 4px 0 0;font-size:13px}
+.acc{background:#25D366!important}.rej{background:#eee!important;color:#000!important}
 </style>
 </head>
 <body>
@@ -44,15 +48,32 @@ body{background:#f5f5f5;padding-bottom:90px}
 <div class="carbox"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400"><div class="t"><b>سيارة قريبة منك</b><p>⭐ 4.9 • 2 دقيقة</p></div><div class="badge">✅ تم التوصيل بنجاح</div></div>
 <button class="btn" onclick="alert('تم استلام طلبك! سيصلك سائق قريباً 🚕')">اطلب الآن</button>
 <button class="btn2" onclick="window.open('https://wa.me/22234500231?text=السلام عليكم، أريد طلب خدمة','_blank')">اطلب عبر واتساب 💬</button>
-<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div>💬<br>رسائل</div><div>👤<br>حسابي</div></div>
+<div class="bottom"><div class="active">🏠<br>الرئيسية</div><div>📦<br>طلباتي</div><div onclick="openWorker()">🚗<br>سائق</div><div>👤<br>حسابي</div></div>
 
+<!-- المدير السري -->
 <div class="modal" id="adminModal"><div class="box">
 <h3>دخول المدير 🔐</h3>
 <input type="password" id="pass" placeholder="كلمة السر">
 <button onclick="login()">دخول</button>
 <button onclick="closeAdmin()" style="background:#eee;color:#000;margin-top:8px">إغلاق</button>
 <div id="adminPanel" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:10px">
-<p><b>لوحة المدير</b></p><p>📦 الطلبات: 0</p><p>🚗 السائقين: 0</p><p>💰 الأرباح اليوم: 0 أوقية</p>
+<p><b>لوحة المدير</b></p><p>📦 الطلبات: 2</p><p>🚗 السائقين: 3</p><p>💰 الأرباح اليوم: 0 أوقية</p>
+</div>
+</div></div>
+
+<!-- العامل / السائق -->
+<div class="modal" id="workerModal"><div class="box">
+<h3>دخول السائق 🚗</h3>
+<p style="font-size:13px;color:#777">خاص بالعمال فقط</p>
+<input type="password" id="wpass" placeholder="كود السائق">
+<button onclick="wlogin()">دخول</button>
+<button onclick="closeWorker()" style="background:#eee;color:#000;margin-top:8px">إغلاق</button>
+<div id="workerPanel" style="display:none;margin-top:15px;border-top:1px solid #eee;padding-top:10px">
+<p><b>أهلاً بك يا سائق 👋</b></p>
+<p>💰 أرباح اليوم: <b>0 أوقية</b></p>
+<div class="order"><b>طلب 1 - توصيل 📦</b><small>من: تفرغ زينة → إلى: عرفات<br>السعر: 500 أوقية</small><br><button class="acc" onclick="this.innerText='تم القبول ✅';alert('تم قبول الطلب ✅')">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button></div>
+<div class="order"><b>طلب 2 - نقل 🚗</b><small>من: لكصر → إلى: المطار<br>السعر: 800 أوقية</small><br><button class="acc" onclick="this.innerText='تم القبول ✅';alert('تم قبول الطلب ✅')">قبول</button><button class="rej" onclick="this.parentElement.remove()">رفض</button></div>
+<p style="font-size:12px;color:#777;margin-top:10px">عندما تكمل التوصيل، اضغط "وصلت" من واتساب المدير</p>
 </div>
 </div></div>
 
@@ -66,9 +87,16 @@ last=now; clicks++;
 if(clicks>=5){clicks=0;document.getElementById('adminModal').style.display='flex'}
 });
 function closeAdmin(){document.getElementById('adminModal').style.display='none'}
+function hashCode(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000000007}return h}
 function login(){
-if(document.getElementById('pass').value==='1960'){document.getElementById('adminPanel').style.display='block';alert('مرحباً بك يا مدير ✅')}
+if(hashCode(document.getElementById('pass').value)===1516258){document.getElementById('adminPanel').style.display='block';alert('مرحباً بك يا مدير ✅')}
 else alert('كلمة السر خاطئة ❌')
+}
+function openWorker(){document.getElementById('workerModal').style.display='flex'}
+function closeWorker(){document.getElementById('workerModal').style.display='none'}
+function wlogin(){
+if(hashCode(document.getElementById('wpass').value)===150933){document.getElementById('workerPanel').style.display='block';alert('مرحباً بك يا سائق ✅')}
+else alert('كود السائق خاطئ ❌')
 }
 </script>
 </body>
